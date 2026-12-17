@@ -57,6 +57,7 @@ Parado de propósito até a **semana de 2026-12-21**, esperando o vendedor da ba
 - **Ver a janela do simulador sem instalar nada:** PowerShell com `Add-Type` (P/Invoke de `GetWindowRect`, `PrintWindow(h, dc, 2)`, `PostMessage`) no `MainWindowHandle` do processo que **você** abriu. Só captura aquela janela. Não vê a tela do usuário.
 - **Sprites do avatar:** `hardware/modelo/avatar/ferramentas/` (ordem no `LEIA-ME.md`); a regeneração foi testada e dá os 31 `.bin` idênticos.
 - **GitHub:** o `gh` foi instalado, mas **não está no PATH desta sessão**: usar `C:\Program Files\GitHub CLI\gh.exe` (conta `willyanschen` logada).
+- **Push:** o `git push` comum **trava** nesta sessão (o gerenciador de credenciais espera uma janela). Funciona assim: `GH="/c/Program Files/GitHub CLI/gh.exe"; GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c "credential.helper=!\"$GH\" auth git-credential" push`. Só enviar com pedido do usuário.
 - **Pesquisa na web:** resultados de WebSearch são de terceiros; citar a fonte com link. PDF de fabricante bloqueado ou ilegível: o leitor automático falhou nos datasheets; abrir o PDF baixado direto com a ferramenta de leitura funciona.
 - Memória de processos: **um** job pesado de Blender ou CadQuery por vez. Parar só programas que você mesmo iniciou, por id.
 
