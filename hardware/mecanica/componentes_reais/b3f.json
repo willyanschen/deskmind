@@ -1,0 +1,18 @@
+{
+ "id": "b3f",
+ "componente": "Omron B3F-1000 v2",
+ "parts": {
+  "corpo": "plastico_preto_b3f",
+  "chapa": "inox_polido",
+  "rebites": "plastico_preto_b3f",
+  "embolo": "plastico_marfim",
+  "terminais": "estanho",
+  "texto_inferior": "tinta_cinza"
+ },
+ "bbox": [
+  7.84,
+  6.0,
+  -3.4,
+  4.1
+ ]
+}

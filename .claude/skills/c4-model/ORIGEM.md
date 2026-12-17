@@ -1,0 +1,1 @@
+Skill e referências C4 baixadas de https://github.com/cheriftj/c4-model-skill. Conteúdo original e licença MIT mantidos. Ela serve para desenho de arquitetura greenfield, documentação, revisão e atualização; os diagramas precisam ser validados no renderizador escolhido.

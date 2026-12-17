@@ -1,0 +1,9 @@
+C:\Users\supor\AppData\Local\Temp\claude\s\616579296308\scratchpad\venv_cad\Lib\site-packages\cadquery\utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+RESULTADO OK {"T": 6.7, "A": 0.0, "H": 15.4, "Z": {"amp": [1.8, 3.8], "bateria": [1.8, 8.3], "placa": [8.600000000000001, 15.3]}, "volumes_mm3": {"corpo": 6680.8, "tampa": 4203.9}, "interseccoes_mm3": {}, "ok": true}
+FIACAO PROBLEMAS {"colisoes_fio_peca": [], "fio_fio_min": [["MIC_SCK", "AMP_SD", 0.02], ["MIC_SD", "MIC_LR_JUMPER", -0.05], ["MIC_SD", "AMP_SD", -0.42], ["MIC_SD", "AMP_BCLK", -0.42], ["MIC_SD", "AMP_LRC", -0.42]]}
+FIOS {'MIC_3V3': 3.0, 'MIC_GND': 4.2, 'MIC_SCK': 11.5, 'MIC_WS': 13.0, 'MIC_SD': 12.8, 'MIC_LR_JUMPER': 3.7, 'AMP_GND': 46.9, 'AMP_SD': 66.0, 'AMP_DIN': 57.6, 'AMP_BCLK': 37.5, 'AMP_LRC': 35.9, 'AMP_VIN_VBAT': 22.8, 'BAT_POS': 55.2, 'BAT_NEG': 57.6, 'SPK_POS': 45.7, 'SPK_NEG': 58.0, 'PTT_SIG': 16.1, 'PTT_GND': 17.7, 'MUTE_SIG': 26.0, 'MUTE_GND': 31.0}
+CABECA_FLEX verificada
+VERIFICACAO_GERAL solidos: 247 pares com interferencia: 2
+INTERFERENCIA ('Placa_Tela_modulo', 'Casca_corpo') 0.908 mm3
+INTERFERENCIA ('Placa_Tela_modulo', 'Casca_bisel') 0.169 mm3

@@ -1,0 +1,162 @@
+% ============================================================
+\section{Resumo executivo}
+% ============================================================
+
+DeskMind \'e um dispositivo port\'atil em forma de bichinho digital, baseado em
+ESP32-S3, que funciona como a ``cara e a voz'' de um assistente que roda no
+computador. O ESP32 n\~ao processa linguagem: ele captura \'audio, mostra
+estados numa telinha e fala. O trabalho pesado --- reconhecimento de fala,
+racioc\'inio por LLM e execu\c{c}\~ao de a\c{c}\~oes no Windows --- roda num
+programa-ponte no PC.
+
+A recomenda\c{c}\~ao \'e uma arquitetura \textbf{cliente leve + ponte no PC}:
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Hardware de bancada:} placa ESP32-S3-DevKitC-1 (N16R8),
+        display IPS de 1.69~polegada (ST7789V2), microfone I2S INMP441,
+        amplificador MAX98357A com alto-falante de 8\ohm, carregador TP4056 com
+        prote\c{c}\~ao e bateria LiPo 603450 de 1200~mAh externa.
+  \item \textbf{Produto compacto:} placa integrada Waveshare ESP32-S3-LCD-1.28
+        (MCU, tela GC9A01 redonda de 1.28~polegada e carregador ETA6096),
+        ICS-43434, MAX98357A, LiPo 603040 de $\sim$800~mAh e puck de
+        \O~60$\times$22~mm.
+  \item \textbf{Software embarcado:} captura I2S, wake word local (ESP-SR
+        WakeNet10, que passou a oferecer portugu\^es) e/ou bot\~ao
+        \textit{push-to-talk}, reprodu\c{c}\~ao de \'audio e m\'aquina de estados
+        na tela.
+  \item \textbf{Ponte no PC (Python):} WebSocket com o ESP32, ASR
+        (Whisper local via \texttt{whisper.cpp} ou API), cliente de LLM
+        (Claude/Gemini), execu\c{c}\~ao controlada no Windows
+        (pywinauto/PowerShell) e TTS local (Piper PT-BR).
+  \item \textbf{Seguran\c{c}a:} lista de permiss\~oes, confirma\c{c}\~ao para
+        a\c{c}\~oes sens\'iveis, chaves guardadas no Windows
+        (DPAPI/Credential Manager), nunca no ESP32.
+\end{itemize}
+
+O custo de prot\'otipo recomendado fica na ordem de \textbf{R\$~600--900}
+\estim em dezembro de 2026, com uma vers\~ao m\'inima em torno de
+\textbf{R\$~300--450}. A autonomia com escuta cont\'inua deve ficar entre
+\textbf{3 e 6 horas} na bancada (1200~mAh) e entre \textbf{2,5 e 4 horas} no
+produto (800~mAh) \estim, insuficiente para ``o dia todo'' --- decis\~ao de
+projeto importante.
+
+O DeskMind \'e um \textbf{projeto de aprendizagem e uso pessoal}, sem fins
+comerciais: um acess\'orio de baixo custo que amplia o PC, sem c\^amera e sem
+conectividade celular. O Muse Charm (Meta) serve apenas como refer\^encia de
+experi\^encia (pet com personalidade); a proposta \'e original e aberta.
+
+Com bateria e recarga por \textbf{USB-C}, o dispositivo \'e \textbf{port\'atil}:
+pode ser usado na mesa ou levado para outro lugar sem depender de tomada. Uma
+base de encaixe para recarga fica para uma fase futura; por ora, o carregamento
+\'e feito por cabo USB-C comum.
+
+% ------------------------------------------------------------
+\section{Objetivo e escopo}
+% ------------------------------------------------------------
+
+\subsection{O que o DeskMind \'e}
+\begin{itemize}[leftmargin=1.4em]
+  \item Um bichinho digital f\'isico, expressivo, que fica na mesa ou \'e levado
+        no bolso.
+  \item A ``boca e os ouvidos'' de um assistente de voz que controla o
+        computador.
+  \item Uma interface afetiva: a pessoa fala com o bichinho e ele responde com
+        voz e express\~oes.
+\end{itemize}
+
+\subsection{Casos de uso-alvo}
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Abrir/focar aplicativos:} ``abre o navegador'', ``traz o editor
+        para frente''.
+  \item \textbf{Montar e enviar prompts:} ditar um pedido e envi\'a-lo a uma IA
+        no navegador.
+  \item \textbf{Tarefas repetitivas:} criar pasta, renomear arquivos, organizar
+        downloads.
+  \item \textbf{Lembretes e timers} com fala.
+  \item \textbf{Companhia:} presen\c{c}a, humor, rea\c{c}\~oes a toque
+        (respaldo em Chesney \& Lawson, 2007) \secund.
+\end{enumerate}
+
+\subsection{Fora de escopo (nesta fase)}
+\begin{itemize}[leftmargin=1.4em]
+  \item C\^amera, reconhecimento facial, 5G, celular pr\'oprio.
+  \item Execu\c{c}\~ao de comandos arbitr\'arios de terminal por voz (proibido por
+        design).
+  \item Processamento de linguagem no pr\'oprio ESP32.
+  \item Fabrica\c{c}\~ao em escala, certifica\c{c}\~ao, gabinete injetado e
+        aplicativo m\'ovel.
+  \item Base/dock de recarga com contatos (fase futura; agora, cabo USB-C).
+  \item Compras ou gera\c{c}\~ao de imagens/modelos 3D nesta etapa.
+\end{itemize}
+
+\subsection{Pergunta central de valida\c{c}\~ao}
+\begin{quote}
+\itshape
+Um objeto f\'isico com personalidade faz quem usa aproveitar mais um assistente
+de voz do que um aplicativo ou atalho no PC?
+\end{quote}
+
+A literatura de ado\c{c}\~ao de assistentes de voz (Octavia \& Nugraha, 2024)
+\secund\ sugere que \textbf{prazer e confian\c{c}a} pesam na inten\c{c}\~ao de uso
+--- o que justifica investir em personalidade e em seguran\c{c}a percept\'ivel.
+
+% ------------------------------------------------------------
+\section{Contexto e refer\^encia}
+% ------------------------------------------------------------
+
+O Muse Charm foi anunciado pela Meta em dezembro de 2026 como um dispositivo
+``feito para a sua musa'', com tela OLED de 2~polegadas, 5G, Wi-Fi, Bluetooth,
+conex\~ao com fones, c\^ameras frontal e traseira, sensor de impress\~ao digital e
+venda em lojas Meta Lab por \textbf{US\$~299}, com interface personaliz\'avel
+(nome, apar\^encia e voz) e rea\c{c}\~ao ao manuseio
+\conf. Fonte:
+\url{https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/amp/}.
+
+\paragraph{O que aprendemos (e o que n\~ao copiar).}
+A personalidade e o v\'inculo s\~ao o diferencial, n\~ao a ficha t\'ecnica. O toque
+e a rea\c{c}\~ao f\'isica criam afeto. \textbf{N\~ao copiar} marca, personagem,
+visual, arquitetura ou qualquer elemento propriet\'ario. O DeskMind deve ter
+identidade pr\'opria e ser explicitamente um projeto aberto de baixo custo.
+
+\paragraph{Identidade do projeto.}
+``O bichinho que mora na sua mesa e conversa com o seu PC'' --- acess\'ivel,
+\textit{local-first}, sem c\^amera e sem mensalidade de celular.
+
+% ------------------------------------------------------------
+\section{Equipe, motiva\c{c}\~ao e uso pretendido}
+% ------------------------------------------------------------
+
+O projeto \'e desenvolvido pela equipe abaixo, para aprendizagem e uso pessoal,
+sem fins comerciais.
+
+\paragraph{Equipe.}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Douglas Milani}
+  \item \textbf{Iago Felix}
+  \item \textbf{Nickolas Rodolphi}
+  \item \textbf{Thiago Andrade}
+  \item \textbf{Willyans Chen}
+\end{itemize}
+
+\paragraph{Objetivos de aprendizagem.}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Programar o ESP32-S3 (I2S, SPI, Wi-Fi) e integrar perif\'ericos.
+  \item Entender captura de \'audio, wake word, ASR e TTS em portugu\^es.
+  \item Integrar LLMs a automa\c{c}\~ao real no Windows com seguran\c{c}a.
+  \item Projetar e modelar um gabinete 3D para impress\~ao.
+\end{enumerate}
+
+\paragraph{Uso pretendido.}
+Uso pessoal dos integrantes (mesa de trabalho e estudo), em ambiente
+controlado. N\~ao h\'a preocupa\c{c}\~ao com escala, certifica\c{c}\~ao ou suporte
+ao cliente.
+
+\paragraph{Hip\'oteses a testar entre os integrantes} \pend:
+\begin{enumerate}[leftmargin=1.6em]
+  \item A voz e a presen\c{c}a f\'isica aumentam a frequ\^encia de uso em
+        rela\c{c}\~ao a um atalho de teclado.
+  \item A confirma\c{c}\~ao por voz n\~ao incomoda se for s\'o para a\c{c}\~oes
+        destrutivas.
+  \item A autonomia de 3--6~h na bancada e 2,5--4~h no produto \'e aceit\'avel com
+        recarga por USB-C e, no futuro, base de encaixe.
+\end{enumerate}

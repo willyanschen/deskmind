@@ -1,0 +1,53 @@
+# LaTeX — auxiliares de compilação
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.lof
+latex/*.lot
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
+latex/*.bbl
+latex/*.blg
+
+# Obsidian — estado local (não versionar)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python (futuro)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (futuro)
+node_modules/
+
+# Segredos
+.env
+.env.*
+*.key
+*.pem
+
+# Rust (caches de compilacao, regeneraveis)
+target/
+target_vis/
+
+# Blender (backups automaticos)
+*.blend1
+
+# Temporarios
+*.tmp
+*.bak
+
+# Logs de build
+src/**/build*.log
+src/**/*.log

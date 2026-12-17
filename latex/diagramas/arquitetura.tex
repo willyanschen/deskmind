@@ -1,0 +1,56 @@
+% Diagrama de arquitetura (TikZ) --- incluir dentro de figure
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+
+  % ---- Rotulos de cluster ----
+  \node[font=\bfseries\color{accent}, anchor=south west] at (-1.7,7.2) {Dispositivo (ESP32-S3)};
+  \node[font=\bfseries\color{accent}, anchor=south west] at (6.9,7.2) {Ponte no PC (Python)};
+  \node[font=\bfseries\color{accent}, anchor=south west] at (16.0,7.2) {Nuvem (opcional)};
+
+  % ---- Dispositivo ----
+  \node[devbox] (mic) at (0,5.7) {Microfone\\INMP441 / ICS-43434};
+  \node[devbox] (dsp) at (4.4,5.7) {Display\\ST7789 / GC9A01};
+  \node[devbox] (btn) at (0,3.9) {Bot\~oes\\PTT / Mute};
+  \node[devbox] (mcu) at (4.4,3.9) {\textbf{ESP32-S3}\\DevKitC-1 / Waveshare};
+  \node[devbox] (bat) at (0,2.1) {Carga + LiPo\\TP4056 / ETA6096};
+  \node[devbox] (amp) at (4.4,2.1) {MAX98357A\\+ speaker 8\ohm};
+
+  % ---- Ponte no PC ----
+  \node[pcbox] (ws)   at (8.1,3.9) {WebSocket};
+  \node[pcbox] (asr)  at (11.3,3.9) {ASR\\Whisper.cpp};
+  \node[pcbox] (cfg)  at (11.3,2.0) {Config /\\allowlist};
+  \node[pcbox] (sec)  at (11.3,5.9) {Cofre de chaves\\DPAPI};
+  \node[pcbox] (brain) at (14.6,3.9) {\textbf{Orquestrador}\\+ cliente LLM};
+  \node[pcbox] (exec) at (17.8,3.9) {Executor\\pywinauto};
+  \node[pcbox] (tts)  at (14.6,2.0) {TTS\\Piper PT-BR};
+
+  % ---- Nuvem ----
+  \node[cloudbox] (llm) at (17.8,5.9) {Claude / Gemini\\API};
+
+  % ---- Ligacoes do dispositivo ----
+  \draw[seta] (mic) -- (mcu);
+  \draw[seta] (btn) -- (mcu);
+  \draw[seta] (bat) -- node[below,font=\scriptsize,pos=0.55]{energia} (mcu);
+  \draw[seta] (mcu) -- (dsp);
+  \draw[seta] (mcu) -- (amp);
+
+  % ---- Dispositivo <-> Ponte ----
+  \draw[setaDup] (mcu) -- node[above,font=\scriptsize]{Wi-Fi} (ws);
+
+  % ---- Pipeline no PC ----
+  \draw[seta] (ws) -- (asr);
+  \draw[seta] (asr) -- (brain);
+  \draw[setaDup] (brain) -- (llm);
+  \draw[seta] (brain) -- (exec);
+  \draw[seta] (brain) -- (tts);
+
+  % ---- Config e seguranca (tracejado) ----
+  \draw[seta, dotted] (cfg) -- (brain);
+  \draw[seta, dotted] (sec) -- (brain);
+
+  % ---- Execucao no SO ----
+  \draw[seta, dashed] (exec) -- ++(0,-1.0)
+      node[below,font=\scriptsize,align=center]{a\c{c}\~oes no\\Windows};
+
+\end{tikzpicture}%
+}

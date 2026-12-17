@@ -1,0 +1,11 @@
+{
+ "id": "bat",
+ "componente": "LiPo 603040 (foto ZECA 603040 3,7 V 600 mAh)",
+ "parts": {
+  "bolsa": "bat_foto",
+  "kapton": "bat_kapton",
+  "fio_vermelho": "fio_vermelho",
+  "fio_preto": "preto_fosco",
+  "conector": "polimero_branco"
+ }
+}

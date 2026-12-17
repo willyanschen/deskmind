@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="sans-serif" font-size="3">
+<rect width="210" height="297" fill="white"/>
+<text x="10" y="8" font-size="4.5">DeskMind — gabarito do puck (layout v0.4)</text>
+<text x="10" y="13">Imprimir a 100% (sem ajustar à página). Conferir a régua de 50 mm no rodapé. Linha cheia = cortar; tracejada = dobrar; furos = alfinete.</text>
+<circle cx="40" cy="45" r="30.0" fill="none" stroke-width="0.3" stroke="#000"/>
+<circle cx="40" cy="45" r="16.7" fill="none" stroke-width="0.3" stroke="#000"/>
+<rect x="9.0" y="38.1" width="6" height="13.8" fill="none" stroke-width="0.3" stroke="#000" stroke-dasharray="1 1"/>
+<text x="18" y="81">FRENTE: disco Ø60 + janela Ø33,4</text>
+<text x="18" y="84.5">(entalhe USB à esquerda, 13,8 mm)</text>
+<circle cx="110" cy="45" r="30.0" fill="none" stroke-width="0.3" stroke="#000"/>
+<circle cx="127.36" cy="24.32" r="1.6" fill="none" stroke-width="0.3" stroke="#c00"/>
+<circle cx="130.68" cy="62.36" r="1.6" fill="none" stroke-width="0.3" stroke="#c00"/>
+<circle cx="103.01" cy="71.08" r="1.6" fill="none" stroke-width="0.3" stroke="#c00"/>
+<circle cx="98.59" cy="20.53" r="1.6" fill="none" stroke-width="0.3" stroke="#c00"/>
+<circle cx="119.23" cy="70.37" r="1.75" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="88" y="81">TRASEIRA: disco Ø60; furos = bossas M2; alça Ø3,5</text>
+<rect x="8" y="95" width="188.5" height="22.0" fill="none" stroke-width="0.3" stroke="#000"/>
+<rect x="196.49555921538757" y="95" width="5" height="22.0" fill="none" stroke-width="0.3" stroke="#000" stroke-dasharray="1 1"/>
+<text x="8" y="122">PAREDE: faixa 188.5 x 22 mm (+ aba de 5); enrolar e colar; tampas por cima</text>
+<text x="8" y="137">Peças em escala (recortar e posicionar dentro do puck; marcar centro nas coordenadas do PARAMETROS-CARCACA):</text>
+<circle cx="30" cy="165" r="18.25" fill="none" stroke-width="0.3" stroke="#000"/>
+<rect x="8.95" y="158.595" width="6.0" height="12.81" fill="none" stroke-width="0.3" stroke="#000"/>
+<circle cx="30" cy="165" r="16.2" fill="none" stroke-width="0.3" stroke="#06c" stroke-dasharray="1 1"/>
+<text x="13" y="190">placa Ø36,5 + USB-C (tela Ø32,4)</text>
+<rect x="62" y="144" width="31" height="41" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="62" y="189">bateria 603040 31x41</text>
+<rect x="100" y="144" width="19.4" height="17.8" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="100" y="166">amp 19,4x17,8</text>
+<rect x="100" y="172" width="15" height="11" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="100" y="187">speaker 15x11</text>
+<rect x="130" y="144" width="6.2" height="3.5" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="130" y="152">mic flex 6,2x3,5</text>
+<rect x="130" y="160" width="6" height="6" fill="none" stroke-width="0.3" stroke="#000"/>
+<rect x="140" y="160" width="6" height="6" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="130" y="171">botões 6x6 (2)</text>
+<line x1="10" y1="285" x2="60" y2="285" stroke="#000" stroke-width="0.4"/>
+<line x1="10" y1="283.5" x2="10" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="20" y1="283.5" x2="20" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="30" y1="283.5" x2="30" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="40" y1="283.5" x2="40" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="50" y1="283.5" x2="50" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="60" y1="283.5" x2="60" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<text x="10" y="290">régua: 50 mm</text>
+</svg>

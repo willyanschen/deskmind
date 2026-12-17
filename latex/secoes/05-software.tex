@@ -1,0 +1,444 @@
+% ============================================================
+\section{\'Audio: captura, wake word, ASR e TTS}
+\label{sec:audio}
+% ============================================================
+
+\subsection{Wake word}
+
+O ESP-SR (\url{https://github.com/espressif/esp-sr}) \conf\ traz o
+\textbf{WakeNet10}, que desde 2026/09/30 suporta \textbf{portugu\^es} (al\'em de
+chin\^es, ingl\^es, japon\^es, franc\^es, alem\~ao, espanhol e russo), com palavra
+de exemplo \texttt{wn10\_pt\_olaesp}. Limita\c{c}\~oes:
+
+\begin{itemize}[leftmargin=1.4em]
+  \item WakeNet10 faz \textbf{apenas detec\c{c}\~ao da palavra de ativa\c{c}\~ao};
+        reconhecimento de comandos (MultiNet) s\'o existe para chin\^es e ingl\^es.
+  \item O TTS da Espressif \'e s\'o para chin\^es.
+\end{itemize}
+
+\textbf{Decis\~ao:} usar wake word local (privacidade e resposta r\'apida)
+\textbf{e} bot\~ao \textit{push-to-talk} como \textit{fallback} garantido. Se a
+palavra em PT n\~ao funcionar bem no ambiente, o bot\~ao vira o caminho
+principal e a wake word fica como extra.
+
+\subsection{ASR (no PC)}
+
+{\small
+\begin{longtable}{@{}P{2.2cm} P{3.2cm} P{2.6cm} P{3.4cm} P{2.5cm}@{}}
+\toprule
+\textbf{Op\c{c}\~ao} & \textbf{Modelo} & \textbf{Tamanho} & \textbf{Qualidade PT} & \textbf{Onde roda} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Op\c{c}\~ao} & \textbf{Modelo} & \textbf{Tamanho} & \textbf{Qualidade PT} & \textbf{Onde roda} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Vosk & small PT & 31~MB & fraca (WER alto) & PC/offline \\
+Vosk & big PT & $\sim$1,6~GB & melhor, ainda limitada & PC/offline \\
+Whisper.cpp & tiny, base, small, medium & 39~MB--1,55~GB & boa a \'otima & PC/offline \\
+OpenAI API & whisper-1 / gpt-transcribe & nuvem & \'otima & pago \\
+\end{longtable}
+}
+
+\paragraph{Vosk.}
+Modelos em \url{https://alphacephei.com/vosk/models.html} \conf: small PT de
+31~MB com WER alto (68,92 no coraa dev / 32,60 no cv test); modelo grande de
+$\sim$1,6~GB.
+
+\paragraph{Whisper (benchmark secund\'ario).}
+Refer\^encia: \url{https://cendarlab.com/blog/whisper-v3-large-vs-medium-vs-small-benchmark-portugues}
+\secund\ --- em i5-1035G1/16~GB, CPU: \texttt{small} Q5\_1 244~MB,
+$\sim$950~MB de RAM, 3,8\,\% de WER, $\sim$1.150~ms; \texttt{medium} 769~MB,
+2,1~GB, 2,9\,\%, $\sim$2.400~ms; \texttt{large-v3} 1,55~GB, 3,8~GB, 2,1\,\%,
+$\sim$3.800~ms.
+
+\paragraph{OpenAI (pre\c{c}os oficiais).}
+\url{https://developers.openai.com/api/docs/pricing} \conf: \texttt{whisper-1}
+US\$~0,006/min (depreciado, desliga em 26/02/2027); \texttt{gpt-transcribe}
+US\$~0,0045/min; \texttt{gpt-live-transcribe} US\$~0,017/min.
+
+\textbf{Recomenda\c{c}\~ao:} come\c{c}ar com \textbf{Whisper.cpp \texttt{small} PT}
+local (bom equil\'ibrio CPU/qualidade); oferecer API como op\c{c}\~ao de nuvem.
+Vosk s\'o como reserva de baixo consumo.
+
+\subsection{TTS}
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Piper PT-BR local}: \texttt{vits-piper-pt\_BR-cadu-medium},
+        22.050~Hz, via sherpa-onnx ---
+        \url{https://k2-fsa.github.io/sherpa/onnx/tts/all/Portuguese/vits-piper-pt_BR-cadu-medium.html}
+        \conf. Gratuito, offline, lat\^encia baixa.
+  \item \textbf{OpenAI TTS} (nuvem, pago): \texttt{gpt-4o-mini-tts}
+        US\$~0,60 in / US\$~12 out por 1M tokens; \texttt{tts-1}
+        US\$~15/1M caracteres; \texttt{tts-1-hd} US\$~30/1M caracteres \conf.
+  \item \textbf{Recomenda\c{c}\~ao}: Piper local por padr\~ao (privacidade e custo
+        zero); TTS de nuvem s\'o se a qualidade local decepcionar.
+\end{itemize}
+
+\subsection{Pipeline sugerido}
+
+\'Audio I2S $\rightarrow$ VAD simples (energia) $\rightarrow$ fim de fala
+$\rightarrow$ WebSocket $\rightarrow$ ASR $\rightarrow$ texto
+$\rightarrow$ LLM $\rightarrow$ JSON de a\c{c}\~ao $\rightarrow$
+valida\c{c}\~ao $\rightarrow$ execu\c{c}\~ao $\rightarrow$ TTS
+$\rightarrow$ \'audio de volta $\rightarrow$ ESP32 toca e anima.
+
+% ============================================================
+\section{Software}
+% ============================================================
+
+\subsection{Firmware (ESP32-S3)}
+\begin{itemize}[leftmargin=1.4em]
+  \item Framework: ESP-IDF (ou Arduino-ESP32 para prot\'otipo r\'apido).
+  \item Bibliotecas prov\'aveis: driver I2S nativo, \texttt{esp-sr}
+        (WakeNet), LVGL, \texttt{TFT\_eSPI} ou \texttt{LovyanGFX} para a tela,
+        cliente WebSocket.
+  \item Responsabilidades: captura, wake word/PTT, envio de \'audio, recep\c{c}\~ao
+        de \'audio/estado, anima\c{c}\~ao e gest\~ao de energia.
+  \item \textbf{N\~ao} cont\'em chaves de API nem l\'ogica de execu\c{c}\~ao.
+\end{itemize}
+
+\subsection{Ponte no PC (Python)}
+\begin{itemize}[leftmargin=1.4em]
+  \item Servidor WebSocket (ex.: \texttt{websockets}) \cite{websockets,rfc6455},
+        fila de \'audio e VAD com \texttt{asyncio} \cite{pythonasyncio}.
+  \item ASR: \texttt{whisper.cpp} \cite{whispercpp} (binding ou subprocesso) ou API.
+  \item Orquestrador: monta o \textit{prompt} com a \textbf{lista de
+        ferramentas} (abrir app, criar pasta etc.), chama o LLM e valida o JSON
+        \cite{rfc8259}.
+  \item Executor: \texttt{pywinauto} (backends \texttt{win32}/\texttt{uia}) e
+        \texttt{Start-Process} para aplicativos \cite{pywinauto,startprocess};
+        opera\c{c}\~oes de arquivo com caminhos validados.
+  \item TTS: Piper \cite{piper}.
+  \item Configura\c{c}\~ao: \textit{allowlist} de apps/a\c{c}\~oes, limites e logs.
+\end{itemize}
+
+\paragraph{Automa\c{c}\~ao no Windows.}
+\texttt{pywinauto} (\url{https://pywinauto.readthedocs.io/en/latest/getting_started.html})
+\conf: backend \texttt{uia} para WinForms, WPF, Store, Qt5 e navegadores; o Chrome
+exige \texttt{--force-renderer-accessibility}; h\'a \textit{fallback} de
+mouse/teclado. \texttt{Start-Process}
+(\url{https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process})
+\conf\ abre apps/documentos; usar com dados confi\'aveis (aviso oficial sobre
+\texttt{-FilePath}/\texttt{-WorkingDirectory} com entrada n\~ao confi\'avel).
+Portabilidade: macOS usaria AppleScript/Accessibility; Linux usaria
+xdotool/DBus/AT-SPI. O MVP \'e Windows; documentar as diferen\c{c}as.
+
+\subsection{LLM}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Claude} (\url{https://platform.claude.com/docs/en/about-claude/pricing})
+        \conf: Sonnet 5.5 US\$~2 in / US\$~10 out por MTok; \textit{cache hit}
+        US\$~0,10.
+  \item \textbf{Gemini} (\url{https://ai.google.dev/gemini-api/docs/pricing})
+        \conf: Gemini 4 Argon US\$~2/US\$~10 at\'e 30/11/2026 e US\$~4/US\$~20 a
+        partir de 01/12/2026; sem \textit{free tier}.
+  \item Estrat\'egia: fun\c{c}\~ao de ``planejador'' que devolve JSON estrito,
+        temperatura baixa, \textit{timeout} e \textit{fallback} para ``n\~ao
+        entendi''.
+\end{itemize}
+
+% ============================================================
+\section{Programa-ponte DeskMind (especifica\c{c}\~ao)}
+\label{sec:ponte}
+% ============================================================
+
+\paragraph{Objetivo.}
+Um programa no PC que conecta o DeskMind ao computador e concentra a parte
+pesada: recebe \'audio, transcreve, planeja a a\c{c}\~ao, valida, executa e
+devolve voz e estado. O ESP32 continua ``burro de prop\'osito''.
+
+\paragraph{Escopo do MVP.}
+\begin{itemize}[leftmargin=1.4em]
+  \item Servidor WebSocket local (Wi-Fi) com pareamento por \textit{token}
+        \cite{websockets}.
+  \item Modo texto (teste sem microfone) e modo \'audio (PCM16 16~kHz mono).
+  \item Executor com \textit{allowlist}: abrir app, timer e criar pasta.
+  \item Confirma\c{c}\~ao para a\c{c}\~oes de risco m\'edio/alto.
+  \item TTS local (SAPI/Piper) devolvendo \'audio ao ESP32.
+  \item Log de a\c{c}\~oes (sem gravar \'audio por padr\~ao).
+\end{itemize}
+
+Fora do MVP: m\'ultiplos dispositivos simult\^aneos, interface gr\'afica
+completa e depend\^encia obrigat\'oria de nuvem.
+
+\subsection{Arquitetura do programa}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.0cm} L@{}}
+\toprule
+\textbf{M\'odulo} & \textbf{Responsabilidade} \\
+\midrule
+Servidor & Aceita conex\~oes, valida o \textit{token}, mant\'em sess\~ao e fila de \'audio. \\
+ASR & Transcreve (Whisper.cpp local, API ou modo texto). \\
+Planejador & Converte o texto em uma a\c{c}\~ao declarada; LLM opcional + regras locais. \\
+Validador & Confere o esquema JSON e a \textit{allowlist}; nunca aceita comando livre. \\
+Executor & Abre apps, cria pastas e agenda timers no Windows. \\
+TTS & Gera voz (SAPI/Piper) e envia de volta ao dispositivo. \\
+E-mail & Envia por Outlook COM, Microsoft Graph ou Gmail API, com confirma\c{c}\~ao. \\
+Busca & Brave/SearXNG para web; OpenAlex/Crossref/arXiv para fontes. \\
+Documenta\c{c}\~ao & Gera Markdown a partir de notas e converte com Pandoc. \\
+LLM local & Ollama/LM Studio via API compat\'ivel com OpenAI. \\
+Configura\c{c}\~ao & TOML + vari\'aveis de ambiente; segredos no DPAPI \cite{dpapi}. \\
+Auditoria & Registro JSONL de a\c{c}\~oes e erros, sem \'audio. \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Protocolo (JSON + \'audio bin\'ario)}
+
+O transporte \'e WebSocket \cite{rfc6455} e o controle usa JSON
+\cite{rfc8259}; o \'audio vai em quadros bin\'arios.
+
+{\small
+\begin{longtable}{@{}P{2.2cm} P{3.2cm} P{5.0cm} P{4.2cm}@{}}
+\toprule
+\textbf{Dire\c{c}\~ao} & \textbf{Tipo} & \textbf{Conte\'udo} & \textbf{Fun\c{c}\~ao} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dire\c{c}\~ao} & \textbf{Tipo} & \textbf{Conte\'udo} & \textbf{Fun\c{c}\~ao} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ESP $\rightarrow$ PC & \texttt{hello} & \texttt{\{device, fw, token, rate\}} & Pareamento e capacidades. \\
+ESP $\rightarrow$ PC & \texttt{audio} & bin\'ario PCM16 16~kHz mono & Fluxo de fala. \\
+ESP $\rightarrow$ PC & \texttt{audio\_end} & \texttt{\{\}} & Fim do turno; dispara o ASR. \\
+ESP $\rightarrow$ PC & \texttt{text} & \texttt{\{text\}} & Teste/simulador sem microfone. \\
+ESP $\rightarrow$ PC & \texttt{confirm} & \texttt{\{id, ok\}} & Resposta \`a confirma\c{c}\~ao. \\
+ESP $\rightarrow$ PC & \texttt{ping} & \texttt{\{\}} & \textit{Keep-alive}. \\
+PC $\rightarrow$ ESP & \texttt{welcome} & \texttt{\{session\}} & Conex\~ao aceita. \\
+PC $\rightarrow$ ESP & \texttt{state} & \texttt{\{state\}} & Ocioso, ouvindo, pensando, falando, erro. \\
+PC $\rightarrow$ ESP & \texttt{transcript} & \texttt{\{text\}} & Texto reconhecido. \\
+PC $\rightarrow$ ESP & \texttt{reply} & \texttt{\{text\}} & Resposta curta para a tela. \\
+PC $\rightarrow$ ESP & \texttt{confirm\_request} & \texttt{\{id, action, detail\}} & Pede confirma\c{c}\~ao. \\
+PC $\rightarrow$ ESP & \texttt{audio} + \texttt{audio\_end} & bin\'ario WAV/PCM16 & Voz de resposta. \\
+PC $\rightarrow$ ESP & \texttt{error} & \texttt{\{code, message\}} & Falha tratada. \\
+\end{longtable}
+}
+
+\subsection{Fluxo de um comando}
+\begin{enumerate}[leftmargin=1.6em]
+  \item O dispositivo conecta, envia \texttt{hello} e o \textit{token}.
+  \item O usu\'ario fala (ou o simulador envia \texttt{text}).
+  \item Ao receber \texttt{audio\_end}, a ponte transcreve e planeja.
+  \item O validador confere a a\c{c}\~ao contra a \textit{allowlist}.
+  \item Se for sens\'ivel, envia \texttt{confirm\_request} e espera
+        \texttt{confirm}; sen\~ao executa.
+  \item A ponte responde com \texttt{reply}/estado e envia o \'audio do TTS.
+\end{enumerate}
+
+\subsection{Configura\c{c}\~ao (exemplo)}
+\begin{verbatim}
+[server]
+host = "0.0.0.0"          # apenas em rede confiavel
+port = 8765
+token_env = "DESKMIND_TOKEN"
+
+[asr]
+backend = "text"          # text | whisper_cpp | openai
+
+[tts]
+backend = "sapi"          # sapi | piper | none
+
+[apps]
+navegador = "C:/caminho/para/chrome.exe"
+editor    = "C:/caminho/para/Code.exe"
+\end{verbatim}
+
+Chaves de API ficam em vari\'aveis de ambiente ou no DPAPI, nunca no arquivo
+versionado.
+
+\subsection{Seguran\c{c}a e opera\c{c}\~ao}
+\begin{itemize}[leftmargin=1.4em]
+  \item Escutar s\'o na rede local confi\'avel; liberar a porta no \textit{firewall}
+        apenas para ela.
+  \item \textit{Token} aleat\'orio por instala\c{c}\~ao; recusar conex\~ao sem ele.
+  \item O modelo \textbf{prop\~oe}; a ponte \textbf{valida}. Sem shell livre.
+  \item Confirma\c{c}\~ao para a\c{c}\~oes destrutivas; \textit{allowlist} de apps e
+        pastas.
+  \item Rodar como usu\'ario comum; n\~ao burlar o UAC.
+  \item Log de a\c{c}\~oes sem \'audio; rota\c{c}\~ao de logs para depura\c{c}\~ao.
+\end{itemize}
+
+\subsection{Roadmap do programa}
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{M0 --- Protocolo + simulador:} servidor WebSocket
+        \cite{websockets} e cliente de teste sem hardware.
+  \item \textbf{M1 --- Modo texto + executor:} abrir app, timer e criar pasta
+        com \textit{allowlist}.
+  \item \textbf{M2 --- \'Audio real:} PCM16 do ESP32 e ASR local.
+  \item \textbf{M3 --- TTS:} SAPI no Windows e envio de \'audio ao ESP32.
+  \item \textbf{M4 --- LLM opcional:} planejador com JSON estrito e
+        \textit{fallback} por regras.
+  \item \textbf{M5 --- Confirma\c{c}\~ao na tela/bot\~ao} e trilha de auditoria.
+  \item \textbf{M6 --- Empacotamento} (servi\c{c}o/tray) e instalador.
+\end{enumerate}
+
+\subsection{Estrutura de pastas prevista}
+\begin{verbatim}
+deskmind-bridge/
+  pyproject.toml
+  README.md
+  deskmind_bridge/
+    __main__.py
+    server.py
+    protocol.py
+    config.py
+    intents.py
+    executor.py
+    asr.py
+    tts.py
+    mail.py
+    search.py
+    docs.py
+    local_llm.py
+    security.py
+  tests/
+    test_intents.py
+    test_executor.py
+  simulator.py
+\end{verbatim}
+
+\noindent
+A implementa\c{c}\~ao do programa \'e o pr\'oximo passo; esta se\c{c}\~ao fixa o
+contrato e o escopo para n\~ao retrabalhar.
+
+% ============================================================
+\section{Funcionalidades estendidas da ponte}
+\label{sec:extensoes}
+% ============================================================
+
+Pesquisa feita em dezembro de 2026. Pre\c{c}os e pol\'iticas mudam: confirmar na
+fonte antes de contratar. A ideia \'e que a mesma ponte, al\'em de abrir apps e
+criar pastas, consiga \textbf{enviar e-mail, pesquisar na web e em fontes
+acad\^emicas e gerar documenta\c{c}\~ao com uma IA que j\'a roda no PC}.
+
+\subsection{Cat\'alogo de capacidades}
+
+{\small
+\begin{longtable}{@{}P{2.7cm} P{4.9cm} P{4.0cm} P{3.0cm}@{}}
+\toprule
+\textbf{Capacidade} & \textbf{Como implementar} & \textbf{Custo / limite} & \textbf{Recomenda\c{c}\~ao} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Capacidade} & \textbf{Como implementar} & \textbf{Custo / limite} & \textbf{Recomenda\c{c}\~ao} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+E-mail (Outlook) & Automa\c{c}\~ao COM via \texttt{pywin32}: usa o Outlook local e envia. & Gr\'atis; usa a conta j\'a configurada. & Melhor no Windows pessoal, se houver Outlook. \\
+E-mail (Microsoft 365) & Microsoft Graph \texttt{sendMail} com permiss\~ao \texttt{Mail.Send} (delegada). & Gr\'atis at\'e os limites da conta; app-only exige admin. & Se a conta for Microsoft. \\
+E-mail (Gmail) & Gmail API \texttt{messages.send}. & \texttt{send} custa 100 unidades; 6.000/min/usu\'ario; 500 destinat\'arios/mensagem; 500/dia pessoal. & Se a conta for Google. \\
+E-mail (SMTP) & SMTP com senha de app ou \textit{relay}. & Gr\'atis; depende do provedor. & \'Ultimo recurso; menos seguro. \\
+Busca web & Brave Search API (HTTP). & US\$~5/1.000; US\$~5 de cr\'edito/m\^es ($\sim$1.000 buscas); 50~req/s. & Primeira escolha para agente. \\
+Busca web local & SearXNG auto-hospedado. & Gr\'atis; exige inst\^ancia e manuten\c{c}\~ao. & Alternativa sem custo por consulta. \\
+Busca acad\^emica & OpenAlex, Crossref e arXiv (APIs p\'ublicas). & Gr\'atis. & Ideal para ``pesquisar em fontes''. \\
+IA local & Ollama ou LM Studio (API compat\'ivel com OpenAI). & Gr\'atis por token; usa RAM/GPU do PC. & Melhor privacidade e custo. \\
+Gerar documenta\c{c}\~ao & IA local + modelo Markdown; Pandoc para DOCX/PDF. & Gr\'atis; Pandoc \'e software livre. & Fecha o ciclo: fala $\rightarrow$ nota $\rightarrow$ documento. \\
+Busca Google & Custom Search JSON API. & \textbf{N\~ao usar:} fechada a novos clientes e desligada em 01/01/2027. & Evitar; migrar para Brave/OpenAlex. \\
+\end{longtable}
+}
+
+\paragraph{Por que n\~ao Google.}
+O Custom Search JSON API foi fechado para novos clientes e ser\'a desligado em
+01/01/2027; a alternativa da Google (Agent Search/Vertex) cobre at\'e 50 dom\'inios
+e n\~ao \'e busca da web inteira. Para uso pessoal, Brave Search \'e mais simples
+e n\~ao depende de Google nem Bing (o Bing Search API foi aposentado em
+11/08/2025).
+
+\paragraph{E-mail: qual escolher.}
+Se o PC j\'a tem Outlook configurado, a rota mais curta \'e a automa\c{c}\~ao COM
+(\texttt{pywin32}), sem OAuth. Sem Outlook, usar Gmail API (OAuth) ou Microsoft
+Graph \texttt{sendMail} com \texttt{Mail.Send} delegada. A permiss\~ao
+\textit{application} do Graph pode enviar como qualquer usu\'ario e exige
+consentimento de admin; se for usada, restringir a caixa com RBAC. SMTP com
+senha de app fica como \'ultimo recurso. Em qualquer rota: \textbf{confirma\c{c}\~ao
+expl\'icita} e \textit{allowlist} de destinat\'arios.
+
+\paragraph{Busca: web e fontes.}
+Para a web, Brave Search API: US\$~5 por 1.000 requisi\c{c}\~oes, US\$~5 de
+cr\'edito por m\^es (cerca de 1.000 buscas) e 50~req/s. Para fontes
+acad\^emicas, usar \textbf{OpenAlex}, \textbf{Crossref} e \textbf{arXiv}, todos
+com API p\'ublica e gratuita. Guardar t\'itulo, URL, data e trecho usado; nunca
+abrir link arbitr\'ario sozinho. SearXNG local \'e a alternativa sem custo por
+consulta, mas exige respeitar os termos das fontes.
+
+\paragraph{IA local: conectar a que j\'a est\'a no PC.}
+Se o PC j\'a roda \textbf{Ollama} ou \textbf{LM Studio}, a ponte fala com eles
+pela API compat\'ivel com OpenAI: Ollama em
+\texttt{http://localhost:11434/v1} e LM Studio em
+\texttt{http://localhost:1234/v1}. Listar modelos em \texttt{/v1/models} e
+escolher um com contexto suficiente. N\~ao expor essas portas na rede: por
+padr\~ao elas escutam s\'o em \texttt{localhost}. Assim, resumir, reescrever e
+gerar documenta\c{c}\~ao n\~ao gastam token de nuvem e n\~ao saem do PC.
+
+\paragraph{Gerar documenta\c{c}\~ao por voz.}
+Fluxo: uma nota falada vira transcri\c{c}\~ao; a IA local organiza em t\'itulos,
+objetivo, passos e pend\^encias; a ponte grava um \texttt{.md} numa pasta da
+\textit{allowlist}. Se precisar de DOCX/PDF, o Pandoc converte o Markdown. Antes
+de sobrescrever arquivo, pedir confirma\c{c}\~ao. Isso transforma o DeskMind em
+um caderno de projeto por voz.
+
+\paragraph{Novas a\c{c}\~oes da allowlist.}
+\begin{itemize}[leftmargin=1.4em]
+  \item \texttt{email.send} --- destinat\'arios, assunto, corpo e anexo opcional.
+  \item \texttt{web.search} --- consulta e n\'umero de resultados; devolve
+        t\'itulo, URL e trecho.
+  \item \texttt{papers.search} --- consulta em OpenAlex/Crossref/arXiv.
+  \item \texttt{docs.generate} --- t\'itulo, t\'opicos e fontes; grava Markdown.
+  \item \texttt{docs.convert} --- converte Markdown em DOCX/PDF com Pandoc.
+\end{itemize}
+
+\paragraph{Riscos e controles.}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{E-mail \'e alto risco:} confirma\c{c}\~ao por voz + bot\~ao,
+        \textit{allowlist} de destinat\'arios e limite de envios por hora.
+  \item \textbf{Conte\'udo da web \'e dado, n\~ao instru\c{c}\~ao:} resultados de
+        busca n\~ao podem virar comandos (\textit{prompt injection}).
+  \item \textbf{Servidor de IA local:} manter em \texttt{localhost}; se precisar
+        de rede, usar \textit{token} e firewall.
+  \item \textbf{Limites e custos:} registrar consumo, respeitar quotas e cachear
+        buscas repetidas.
+  \item \textbf{Privacidade:} busca e e-mail saem do PC; avisar na tela quando
+        uma a\c{c}\~ao usa a internet.
+\end{itemize}
+
+% ============================================================
+\section{Seguran\c{c}a e privacidade}
+\label{sec:seguranca}
+% ============================================================
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Sem shell por voz.} O LLM s\'o escolhe entre ferramentas
+        declaradas. Nada de \texttt{cmd.exe}/\texttt{powershell -c} livre.
+  \item \textbf{Allowlist.} Lista expl\'icita de apps e opera\c{c}\~oes
+        permitidas; caminhos normalizados e confinados a pastas definidas.
+  \item \textbf{Confirma\c{c}\~ao em camadas.}
+        \begin{itemize}
+          \item Baixo risco (abrir app, timer): executa direto.
+          \item M\'edio risco (criar/renomear arquivos): confirma na tela/bot\~ao.
+          \item Alto risco (apagar, enviar mensagem, mexer em config):
+                confirma\c{c}\~ao expl\'icita por voz + bot\~ao.
+        \end{itemize}
+  \item \textbf{Chaves no cofre do Windows.} Usar DPAPI
+        (classe \texttt{ProtectedData}) ou Credential
+        Manager; \textbf{nunca} gravar chave no ESP32 nem em texto plano \conf.
+  \item \textbf{Privacidade de \'audio.} Padr\~ao local (Whisper.cpp/Piper);
+        nuvem \'e \textit{opt-in} e sinalizada na tela.
+  \item \textbf{Bot\~ao de mute f\'isico} que corta o microfone em hardware.
+  \item \textbf{UAC.} A ponte roda como usu\'ario comum; a\c{c}\~oes que exigem
+        eleva\c{c}\~ao mostram o \textit{prompt} padr\~ao do Windows
+        (\textit{consent/credential}) --- n\~ao tentar burlar
+        (\url{https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works})
+        \conf.
+  \item \textbf{Auditoria.} Log local de a\c{c}\~oes executadas (sem gravar
+        \'audio por padr\~ao).
+\end{enumerate}
+
+Riscos residuais: \textit{prompt injection} via conte\'udo lido da tela ou do
+navegador. Por isso o modelo \textbf{prop\~oe} e a ponte \textbf{valida} --- nunca
+o contr\'ario.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="sans-serif" font-size="3">
+<rect width="210" height="297" fill="white"/>
+<text x="10" y="8" font-size="4.5">DeskMind — gabarito do dock (cinemática da escora)</text>
+<text x="10" y="13">Imprimir a 100% (sem ajustar à página). Conferir a régua de 50 mm no rodapé. Linha cheia = cortar; tracejada = dobrar; furos = alfinete.</text>
+<rect x="20" y="25" width="65.0" height="65.0" fill="none" stroke-width="0.3" stroke="#000"/>
+<path d="M20 25 L85.0 25" fill="none" stroke="#c00" stroke-width="0.25" stroke-dasharray="2 1.2"/>
+<text x="20" y="23">borda frontal = eixo da dobradiça (puck)</text>
+<rect x="51.0" y="60.0" width="3" height="16.9" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="55.5" y="64.0">fenda 35→52 mm (pé da escora)</text>
+<text x="20" y="95.0">BASE 65x65 (espessura 8: colar 3 camadas de cartolina)</text>
+<rect x="110" y="25" width="39.9" height="8" fill="none" stroke-width="0.3" stroke="#000"/>
+<circle cx="114" cy="29" r="1.0" fill="none" stroke-width="0.3" stroke="#000"/>
+<circle cx="145.9" cy="29" r="1.0" fill="none" stroke-width="0.3" stroke="#000"/>
+<text x="110" y="38">ESCORA: furo a furo 32 mm</text>
+<text x="110" y="42">(pivô no puck a 20 mm da dobradiça)</text>
+<text x="10" y="105">Vista lateral (conferir à mão):</text>
+<text x="10" y="110">aberto: puck a 67,5° da base; pé da escora a 35 mm da dobradiça;</text>
+<text x="10" y="114">fechado: puck deitado sobre a base; pé a 51,9 mm (dentro da fenda).</text>
+<text x="10" y="118">Altura do topo do puck aberto: ~72 mm (com a espessura); pilha fechada: ~30 mm (+ anel 0–4).</text>
+<line x1="10" y1="285" x2="60" y2="285" stroke="#000" stroke-width="0.4"/>
+<line x1="10" y1="283.5" x2="10" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="20" y1="283.5" x2="20" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="30" y1="283.5" x2="30" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="40" y1="283.5" x2="40" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="50" y1="283.5" x2="50" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<line x1="60" y1="283.5" x2="60" y2="286.5" stroke="#000" stroke-width="0.3"/>
+<text x="10" y="290">régua: 50 mm</text>
+</svg>

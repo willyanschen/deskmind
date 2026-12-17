@@ -1,0 +1,52 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{preambulo}
+
+\begin{document}
+
+% ============================================================
+%  Capa
+% ============================================================
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\color{accent}\rule{\linewidth}{1.2pt}}\\[0.6cm]
+  {\Huge\bfseries DeskMind}\\[0.35cm]
+  {\Large Pet Digital ESP32 como Interface de Voz\\[0.15cm] para o Computador}\\[0.6cm]
+  {\color{accent}\rule{\linewidth}{1.2pt}}\\[1.5cm]
+
+  {\large Relat\'orio de Pesquisa e Planejamento}\\[0.3cm]
+  {\large Documenta\c{c}\~ao t\'ecnica --- vers\~ao 1.0}\\[2cm]
+
+  \begin{tabular}{rl}
+    \textbf{Projeto:} & DeskMind \\
+    \textbf{Equipe:} & Douglas Milani, Iago Felix, Nickolas Rodolphi, \\
+                     & Thiago Andrade e Willyans Chen \\
+    \textbf{Finalidade:} & Aprendizagem e uso pessoal (sem fins comerciais) \\
+    \textbf{Data:} & Dezembro de 2026 \\
+  \end{tabular}
+
+  \vfill
+  {\small Documento sem firmware, sem assets e sem compras.\\
+  Pre\c{c}os e especifica\c{c}\~oes mudam; confira a fonte e a data indicadas.}
+\end{titlepage}
+
+% ============================================================
+%  Sumarios
+% ============================================================
+\tableofcontents
+\listoffigures
+\newpage
+
+% ============================================================
+%  Corpo
+% ============================================================
+\input{secoes/01-fundamentos}
+\input{secoes/02-requisitos}
+\input{secoes/03-arquitetura}
+\input{secoes/04-hardware}
+\input{secoes/05-software}
+\input{secoes/06-produto}
+\input{secoes/07-referencias}
+
+\end{document}

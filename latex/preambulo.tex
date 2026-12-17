@@ -1,0 +1,76 @@
+% ============================================================
+%  Preambulo do documento DeskMind
+%  Compilar com pdflatex (MiKTeX). Nao requer biber/bibtex.
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+
+\usepackage{graphicx}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{textcomp}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\usepackage{xurl}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds,chains}
+
+% ------------------------------------------------------------
+% Cores do projeto
+% ------------------------------------------------------------
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{devcolor}{HTML}{FDE7D7}
+\definecolor{pccolor}{HTML}{D9F0EE}
+\definecolor{cloudcolor}{HTML}{E7E1F6}
+\definecolor{riskcolor}{HTML}{F8D7DA}
+\definecolor{okcolor}{HTML}{D1E7DD}
+
+% ------------------------------------------------------------
+% Estilo de cabecalho e titulos
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small DeskMind --- Relat\'orio de Pesquisa e Planejamento}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent!85!black}}{\thesubsection}{0.6em}{}
+
+% ------------------------------------------------------------
+% Comandos auxiliares
+% ------------------------------------------------------------
+\newcommand{\conf}[0]{\textbf{[Confirmado]}}
+\newcommand{\secund}[0]{\textbf{[Secund\'ario]}}
+\newcommand{\estim}[0]{\textbf{[Estimativa]}}
+\newcommand{\pend}[0]{\textbf{[Pendente]}}
+\newcommand{\ohm}{\,$\Omega$}
+\newcommand{\grauC}{\,$^\circ$C}
+
+% Estilo base para diagramas TikZ
+\tikzset{
+  bloco/.style={draw, rounded corners=2pt, align=center, font=\small,
+    minimum width=2.4cm, minimum height=0.9cm, thick, draw=black!55},
+  devbox/.style={bloco, fill=devcolor},
+  pcbox/.style={bloco, fill=pccolor},
+  cloudbox/.style={bloco, fill=cloudcolor},
+  seta/.style={-{Latex[length=2mm]}, thick, draw=black!70},
+  setaDup/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, thick, draw=black!70},
+}

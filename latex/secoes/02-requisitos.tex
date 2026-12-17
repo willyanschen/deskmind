@@ -1,0 +1,51 @@
+% ============================================================
+\section{Requisitos funcionais}
+% ============================================================
+
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l L l L@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Prior.} & \textbf{Observa\c{c}\~ao} \\
+\midrule
+RF-01 & Capturar \'audio do usu\'ario (I2S, microfone digital). & Must & --- \\
+RF-02 & Detectar wake word ou \textit{push-to-talk} (WakeNet10 PT + bot\~ao). & Must & Validar a palavra \\
+RF-03 & Mostrar estado: ocioso, ouvindo, pensando, falando, erro. & Must & Bancada 1.69''; produto GC9A01 1.28'' \\
+RF-04 & Reproduzir voz de resposta (I2S + amplificador + alto-falante). & Must & --- \\
+RF-05 & Enviar \'audio/texto \`a ponte no PC (WebSocket Wi-Fi). & Must & --- \\
+RF-06 & Executar a\c{c}\~ao no PC ap\'os confirma\c{c}\~ao (pywinauto/PowerShell). & Must & Allowlist \\
+RF-07 & Confirmar a\c{c}\~oes sens\'iveis (tela + voz/bot\~ao). & Must & Em camadas \\
+RF-08 & Reagir a toque (carinho, cutucada). & Should & Bot\~ao/IMU \\
+RF-09 & Mostrar express\~oes e anima\c{c}\~oes. & Should & Sprites na tela \\
+RF-10 & Ajustar volume e silenciar. & Should & Bot\~ao + software \\
+RF-11 & Recarregar por USB-C. & Must & Bancada: TP4056; produto: carregador ETA6096 da placa Waveshare (D4) \\
+RF-12 & Modo offline (ASR/TTS local). & Could & Whisper.cpp + Piper \\
+RF-13 & Operar com bateria, sem cabo, durante o uso. & Must & Mobilidade \\
+RF-14 & Encaixar em base de recarga por contatos. & Could & Fase futura \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+% ============================================================
+\section{Requisitos n\~ao funcionais}
+% ============================================================
+
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l L L L@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Meta} & \textbf{Nota} \\
+\midrule
+RNF-01 & Lat\^encia de resposta percebida. & $<$~2~s at\'e falar & Depende de ASR+LLM+TTS \\
+RNF-02 & Privacidade. & \'Audio n\~ao sai do PC por padr\~ao & Modo \textit{local-first} \\
+RNF-03 & Seguran\c{c}a. & Sem execu\c{c}\~ao arbitr\'aria; allowlist + confirma\c{c}\~ao & Se\c{c}\~ao~\ref{sec:seguranca} \\
+RNF-04 & Autonomia. & Bancada 3--6~h; produto 2,5--4~h em uso intermitente & \estim; medir \\
+RNF-05 & Custo BOM. & $<$~R\$~900 no cen\'ario de bancada recomendado & \estim \\
+RNF-06 & Tamanho. & Produto: puck \O~60$\times$22~mm; bancada: corpo maior & \estim\ at\'e o mockup \\
+RNF-07 & Robustez. & Rein\'icio seguro, \textit{watchdog}. & Firmware \\
+RNF-08 & Acessibilidade. & Bot\~oes f\'isicos, feedback sonoro e visual. & --- \\
+RNF-09 & Manuten\c{c}\~ao. & Breakouts, sem solda SMD obrigat\'oria. & Prot\'otipo \\
+RNF-10 & Mobilidade. & Uso sem cabo; recarga USB-C padr\~ao; base futura sem redesenhar o corpo. & \estim \\
+\bottomrule
+\end{tabularx}
+\endgroup

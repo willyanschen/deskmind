@@ -1,0 +1,85 @@
+{
+ "id": "puck67",
+ "componente": "Puck T=6,7 interno (placa do STEP oficial sem headers)",
+ "parts": {
+  "lcd": "tela_vidro",
+  "pcb": "pcb_foto",
+  "usb": "inox_escovado",
+  "botoes": "inox_escovado",
+  "mx125": "conn_foto",
+  "ic": "comp_foto",
+  "passivos": "comp_foto",
+  "Bateria_603040_celula": "pouch_aluminio",
+  "Bateria_603040_abas": "ouro",
+  "Amp_PCB": "pcb_verde",
+  "Amp_CI_MAX98357A": "epoxi_preto",
+  "Amp_passivos": "ceramica",
+  "Amp_pads": "ouro",
+  "Speaker_SP-1511S-2": "preto_fosco",
+  "Speaker_terminais": "ouro",
+  "Botao_Mute": "plastico_preto",
+  "Botao_PTT": "plastico_preto",
+  "Botao_Mute_pino": "plastico_marfim",
+  "Botao_PTT_pino": "plastico_marfim",
+  "Mic_ICS-43434_chip": "inox_polido",
+  "Mic_flex_cabeca": "fita_ambar"
+ },
+ "pose": {
+  "lcd": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  },
+  "pcb": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  },
+  "usb": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  },
+  "botoes": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  },
+  "mx125": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  },
+  "ic": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  },
+  "passivos": {
+   "rz": -90,
+   "t": [
+    0,
+    0,
+    15.3
+   ]
+  }
+ }
+}

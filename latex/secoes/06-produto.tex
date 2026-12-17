@@ -1,0 +1,288 @@
+% ============================================================
+\section{Consumo, energia e autonomia}
+% ============================================================
+
+Estimativas \estim; medir na pr\'atica \'e obrigat\'orio.
+
+\noindent
+{\small
+\begin{tabularx}{\linewidth}{@{}L L@{}}
+\toprule
+\textbf{Estado} & \textbf{Corrente aprox.} \\
+\midrule
+\textit{Deep sleep} (sem escuta) & dezenas de $\mu$A \\
+Ocioso com Wi-Fi + tela ligada & 80--120~mA \\
+Escutando/\textit{streaming} & 120--200~mA \\
+Falando (picos do amp) & at\'e $\sim$650~mA \\
+\textit{Backlight} da tela & 20--90~mA \\
+\bottomrule
+\end{tabularx}
+}
+
+\paragraph{Cen\'ario de uso intermitente.}
+Com m\'edia de $\sim$150--200~mA, a bancada (1200~mAh) entrega cerca de
+\textbf{6~h} no otimista e \textbf{3--4~h} no conservador; o produto
+($\sim$800~mAh) entrega cerca de \textbf{4~h} no otimista e \textbf{2,5--3~h} no
+conservador.
+
+\paragraph{Conclus\~oes.}
+Escuta cont\'inua com Wi-Fi n\~ao \'e compat\'ivel com ``um dia inteiro'' nessas
+baterias. Mitiga\c{c}\~oes: recarga USB-C (cabo) e, no futuro, base de encaixe;
+\textit{deep sleep} entre comandos, wake word de baixo consumo, tela que apaga
+r\'apido e bateria maior (ex.: 2500~mAh) se o gabinete permitir. \pend: medir o
+consumo real da bancada (DevKitC-1 + display) e do produto (Waveshare ESP32-S3-LCD-1.28).
+
+% ============================================================
+\section{Mobilidade, recarga USB-C e base (fase futura)}
+\label{sec:mobilidade}
+% ============================================================
+
+\paragraph{Premissa.}
+O DeskMind roda com bateria e se comunica com o PC por Wi-Fi; o USB-C
+\cite{usbc} serve \textbf{s\'o para carga} (n\~ao trafega dado no MVP). Com isso, ele \'e
+\textbf{port\'atil}: funciona na mesa, pode ser levantado e usado longe da
+tomada, e recarrega em qualquer fonte/cabo USB-C de 5~V.
+
+\paragraph{Decis\~ao atual (produto compacto).}
+\begin{itemize}[leftmargin=1.4em]
+  \item Recarga por \textbf{cabo USB-C no puck}, ligada ao \textbf{carregador
+        ETA6096 da placa Waveshare} (D4); cabo e fonte 5~V 2~A.
+  \item Na \textbf{bancada}, o TP4056 continua aceit\'avel para testes; carregar
+        com o aparelho ocioso/desligado.
+  \item Fundo \textbf{plano} com rebaixo/guia reservado para a base passiva.
+  \item O dock pode ter 2 contatos \textit{pogo} (5~V/GND) no futuro, sem
+        eletr\^onica ativa no MVP.
+\end{itemize}
+
+\paragraph{Base de recarga (fase futura).}
+A base \'e opcional e n\~ao muda a arquitetura. Op\c{c}\~oes:
+
+\noindent
+{\small
+\begin{tabularx}{\linewidth}{@{}P{2.2cm} L L P{3.2cm}@{}}
+\toprule
+\textbf{Op\c{c}\~ao} & \textbf{Como funciona} & \textbf{Pr\'os / contras} & \textbf{Quando} \\
+\midrule
+USB-C macho & O corpo encaixa num plugue USB-C fixo na base. & Barata e sem eletr\^onica extra; desgaste e alinhamento do conector. & Primeira base. \\
+\textit{Pogo pins} & 2--4 contatos (VBUS/GND) com \'ima de alinhamento. & Robusta e r\'apida; exige \textit{pads} no corpo e prote\c{c}\~ao. & Se a rotina de encaixe justificar. \\
+Indu\c{c}\~ao (Qi) & Bobina no corpo e na base. & Sem contato; calor, custo e espessura. & S\'o se houver folga no gabinete. \\
+\bottomrule
+\end{tabularx}
+}
+
+\paragraph{Alerta de energia.}
+A placa Waveshare ESP32-S3-LCD-1.28 \cite{waveshare128} integra o carregador
+ETA6096 e um conector MX1.25; essa \'e a decis\~ao do MVP (D4, reaberta em
+14/12/2026). A corrente depende da revis\~ao da placa: 500~mA com R3 de 360~k$\Omega$ (esquema V1.1, 0,63~C para a 603040 de 800~mAh)
+ou 1~A com R3 de 160~k$\Omega$ (revis\~ao anterior, 1,25~C): \pend\ ler o R3 na placa, medir a corrente
+e, se a bateria exigir menos, trocar o resistor \texttt{ISET}; conferir
+a polaridade do conector (pino~1 = VBAT no esquema).
+Se a recarga r\'apida for requisito, o BQ24074 \cite{bq24074} s\'o pode voltar com
+um \textit{boost} 5~V/1~A: a sa\'ida \texttt{OUT} fica em $\sim$4,4~V.
+O TP4056 \'e linear, sem \textit{power-path}, e fica restrito \`a bancada.
+
+\paragraph{Prepara\c{c}\~ao para a base.}
+No gabinete, prever: fundo reto, rebaixo de 1--2~mm para encaixe, dois
+\textit{pads} de contato (VBUS/GND) acess\'iveis e um \textit{key} mec\^anico
+contra invers\~ao. Na BOM futura: carca\c{c}a impressa, plugue USB-C macho ou
+\textit{pogo pins}, \'imas e fonte 5~V.
+
+% ============================================================
+\section{Dimens\~oes, mec\^anica e dire\c{c}\~ao de design}
+% ============================================================
+
+\subsection{Restri\c{c}\~oes f\'isicas}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Produto compacto:} placa Waveshare ESP32-S3-LCD-1.28 \O~36,5~mm
+        (USB-C sai $\sim$3~mm al\'em do c\'irculo; espessura \pend); LiPo 603040
+        6$\times$30$\times$40~mm; carregador ETA6096 da placa (D4); puck
+\O~60$\times$22~mm.
+  \item \textbf{Bancada:} DevKitC-1 $\sim$62,74$\times$25,40~mm; ST7789V
+        31,5$\times$39,0~mm (ativo 27,972$\times$32,634~mm); 603450 externa;
+        TP4056.
+  \item \textbf{Bateria:} a 603450 tem diagonal de 60,5~mm e \textbf{n\~ao cabe}
+        no \O~interno de 50--53~mm; a 603040 (diagonal 50~mm) cabe com
+        $\sim$3,0~mm de folga no puck de \O~56~mm interno.
+  \item Breakouts de mic/amp: $\sim$14$\times$14~mm e $\sim$19$\times$18~mm.
+  \item Fundo plano com rebaixo para base passiva e recorte USB-C no puck.
+\end{itemize}
+
+O produto compacto usa \textbf{puck de \O~60$\times$22~mm} e dock passivo de
+$\sim$60--70$\times$8--12~mm; a bancada pode ficar em corpo maior, com DevKitC-1 e
+a 603450 fora do gabinete \estim. As cotas oficiais/medidas ficam em
+\texttt{hardware/mecanica/DIMENSOES.md}.
+
+\subsection{Dire\c{c}\~ao visual (para o briefing de concept art)}
+\begin{itemize}[leftmargin=1.4em]
+  \item Bichinho original, n\~ao antropom\'orfico demais; formas arredondadas e
+        materiais macios.
+  \item Olhos expressivos na tela; corpo com uma ``barriga'' que abriga a
+        bateria.
+  \item Paleta quente e acolhedora, com um acento de cor para estados
+        (ouvindo = azul, pensando = \^ambar, erro = vermelho).
+  \item Sem qualquer semelhan\c{c}a com personagens existentes.
+\end{itemize}
+
+% ============================================================
+\section{Or\c{c}amento de montagem (uso pessoal)}
+% ============================================================
+
+Valores aproximados, dezembro de 2026, sem frete. Pre\c{c}os do Mercado Livre
+s\~ao vol\'ateis \secund.
+
+\subsection{M\'inimo (prova de conceito de bancada)}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L r@{}}
+\toprule
+\textbf{Item} & \textbf{R\$} \\
+\midrule
+ESP32-S3-DevKitC-1 & 67 \\
+Display 1.69'' & 60 \\
+INMP441 & 28 \\
+MAX98357A & 25 \\
+Speaker 8\ohm & 20 \\
+TP4056 + bateria & 65 \\
+Bot\~oes/passivos/jumpers & 25 \\
+\midrule
+\textbf{Total} & \textbf{$\sim$290--330} \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Recomendado (prot\'otipo de bancada apresent\'avel)}
+Acrescenta PCB/protoboard melhor, USB-C, IMU opcional e acabamento:
+\textbf{$\sim$R\$~600--900}.
+
+\subsection{Avan\c{c}ado (BOX-3 + extras)}
+BOX-3 importado ($\sim$R\$~500--560) + bateria 18650 + dock + sensores:
+\textbf{$\sim$R\$~1.000--1.300} \secund.
+
+\subsection{Custos recorrentes (se usar nuvem)}
+\begin{itemize}[leftmargin=1.4em]
+  \item ASR OpenAI: $\sim$US\$~0,005--0,017/min.
+  \item LLM: depende do modelo; Sonnet 5.5 a US\$~2/US\$~10 por MTok.
+  \item Exemplo: 30 comandos/dia de 5~s $\approx$ 2,5~min/dia
+        $\approx$ 75~min/m\^es $\approx$ \textbf{US\$~0,35--1,30/m\^es} s\'o de
+        ASR; o LLM varia \estim.
+  \item Alternativa \textbf{custo zero recorrente}: Whisper.cpp + Piper +
+        LLM local (se o PC aguentar) ou modo ``s\'o comandos''.
+\end{itemize}
+
+% ============================================================
+\section{Riscos, limita\c{c}\~oes e roadmap}
+% ============================================================
+
+\subsection{Riscos}
+
+{\small
+\begin{longtable}{@{}P{4.0cm} P{2.0cm} P{8.0cm}@{}}
+\toprule
+\textbf{Risco} & \textbf{Impacto} & \textbf{Mitiga\c{c}\~ao} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risco} & \textbf{Impacto} & \textbf{Mitiga\c{c}\~ao} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Wake word PT imprecisa & Alto & bot\~ao PTT como principal; testar \texttt{wn10\_pt\_olaesp} \\
+ASR PT fraco (Vosk) & Alto & Whisper.cpp small/medium \\
+Autonomia curta & M\'edio & recarga USB-C; \textit{deep sleep}; bateria maior \\
+Recarga lenta ($\sim$100~mA, 8~h) & M\'edio & aceitar no MVP; BQ24074 + boost s\'o se virar requisito \\
+603450 n\~ao cabe no puck & Alto & usar 603040 ou puck de 67--68~mm \\
+Base desalinhada (futura) & Baixo & guia mec\^anico + \'imas; testar encaixe \\
+Lat\^encia alta & M\'edio & ASR/TTS local; \textit{streaming} \\
+\textit{Prompt injection} & Alto & valida\c{c}\~ao na ponte; \textit{allowlist}; confirma\c{c}\~ao \\
+Pre\c{c}os/estoque vol\'ateis & M\'edio & comprar por BOM com folga; fontes alternativas \\
+Integra\c{c}\~ao Windows & M\'edio & come\c{c}ar por ``abrir app'' e ``timer'' \\
+\end{longtable}
+}
+
+\subsection{Roadmap sugerido}
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Fase 0 --- Bancada:} DevKitC-1 + mic + amp + tela; loop de
+        gravar e tocar.
+  \item \textbf{Fase 1 --- Ponte:} WebSocket + Whisper.cpp + Piper; comando
+        ``abre o navegador''.
+  \item \textbf{Fase 2 --- Confirma\c{c}\~ao e allowlist;} estados na tela.
+  \item \textbf{Fase 3 --- Wake word PT + personalidade/express\~oes.}
+  \item \textbf{Fase 4 --- Mec\^anica/gabinete} (briefing 3D), bateria e recorte
+        USB-C.
+  \item \textbf{Fase 5 --- Testes de uso} e ajuste de autonomia.
+  \item \textbf{Fase 6 (futura) --- Base de recarga por encaixe.}
+  \item \textbf{Gate antes de fabricar/energizar:} esquema e prote\c{c}\~oes
+        revisados, mockup \O~60$\times$22~mm, pe\c{c}as medidas e teste online
+        aprovado.
+\end{enumerate}
+
+% ============================================================
+\section{Briefings para gera\c{c}\~ao}
+% ============================================================
+
+\subsection{Briefing 1 --- Concept art (Gemini / Nano Banana 3)}
+
+\textbf{Objetivo:} gerar um painel de concept art de um pet digital original
+chamado DeskMind.
+
+\begin{quote}
+\itshape
+Concept art de um pequeno bichinho digital de mesa, corpo em formato de puck
+arredondado com cerca de 58~mm de di\^ametro e 20~mm de espessura, em
+pl\'astico macio fosco, com uma tela redonda de 1,28 polegada no rosto exibindo
+olhos expressivos e simples. Cores quentes e
+acolhedoras (creme, terracota suave) com um detalhe de cor que muda conforme o
+estado (azul = ouvindo, \^ambar = pensando). Sem c\^ameras, sem antenas externas,
+sem marca. Estilo de prancha de design industrial: vista frontal, lateral,
+tr\^es quartos e detalhe dos olhos. Ilumina\c{c}\~ao de est\'udio suave, fundo
+neutro claro. Original, fofo, minimalista, n\~ao antropom\'orfico demais.
+\end{quote}
+
+\textbf{Varia\c{c}\~oes a pedir:} (a) express\~oes: neutro, feliz, pensando,
+confuso; (b) paletas alternativas; (c) vista explodida com bateria e speaker;
+(d) silhueta para teste de reconhecimento.
+
+\textbf{Restri\c{c}\~oes:} n\~ao imitar o Muse Charm nem personagens existentes;
+sem texto/logo; manter coer\^encia com as dimens\~oes da se\c{c}\~ao de mec\^anica.
+
+\subsection{Briefing 2 --- Modelagem 3D (Claude / Blender)}
+
+\textbf{Objetivo:} modelar o corpo do DeskMind para impress\~ao 3D/prot\'otipo,
+a partir do concept aprovado.
+
+\paragraph{Entreg\'aveis.}
+\begin{itemize}[leftmargin=1.4em]
+  \item Corpo em duas pe\c{c}as (frente/traseira) com encaixe por press\~ao e
+        parafusos.
+  \item Ber\c{c}os internos do \textbf{produto compacto}: placa Waveshare
+        ESP32-S3-LCD-1.28 (\O~36,5~mm, tela de 32,4~mm; espessura \pend);
+        LiPo 603040 6$\times$30$\times$40~mm; speaker SP-1511S-2; mic em flex;
+        amp; carregador ETA6096 da placa.
+  \item Abertura para USB-C no puck, bot\~oes, grade do speaker e janela
+        redonda da tela.
+  \item Rebaixo/guia no fundo e dois \textit{pads} (VBUS/GND) para o dock
+        passivo, sem for\c{c}ar o conector USB-C.
+  \item Espessura de parede 2--3~mm; toler\^ancias de 0,2--0,4~mm para
+        impress\~ao FDM.
+\end{itemize}
+
+\paragraph{Requisitos t\'ecnicos.}
+Unidades em mm; origem no centro da base do puck. Usar somente as cotas de
+\texttt{hardware/mecanica/DIMENSOES.md} (oficial ou medida); n\~ao usar a 603450
+nem a DevKitC-1 no puck. Manter a \'area ativa redonda da tela (\O~32,4~mm) vis\'ivel, com
+moldura m\'inima; validar o desenho da placa antes de fechar. Prever
+ventila\c{c}\~ao; o BOOT/RESET da placa fica sob a bateria (gravar pela USB ou abrir a tampa). Exportar STEP + STL;
+nomear cole\c{c}\~oes (corpo, tampa, insertos).
+
+\paragraph{Checklist de valida\c{c}\~ao.}
+\begin{itemize}[leftmargin=1.4em]
+  \item[$\square$] Todas as pe\c{c}as cabem sem interfer\^encia.
+  \item[$\square$] USB-C acess\'ivel com cabo plugado.
+  \item[$\square$] Bateria acess\'ivel para manuten\c{c}\~ao (parafusos).
+  \item[$\square$] Speaker com volume ac\'ustico adequado.
+  \item[$\square$] Peso e centro de gravidade est\'aveis na mesa.
+\end{itemize}
+
+\textbf{Restri\c{c}\~ao:} design original; n\~ao reproduzir gabinetes de produtos
+comerciais.

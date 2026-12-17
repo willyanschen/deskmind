@@ -1,0 +1,15 @@
+# Simulador PC do DeskMind: roda a MESMA logica do firmware (avatar, display, skills, protocolo, sprites)
+# numa janela, para ter nocao da animacao sem a placa. Nao usa esp-hal. Toolchain: Rust stable (MSVC).
+[package]
+name = "deskmind-simulador"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+minifb = "0.28"
+embedded-graphics = "0.8"
+heapless = "0.9"
+libm = "0.2"
+
+[profile.release]
+opt-level = 2

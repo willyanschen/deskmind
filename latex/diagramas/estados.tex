@@ -1,0 +1,35 @@
+% Diagrama de estados (TikZ)
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+
+  \node[bloco, fill=gray!10]    (ocioso)      at (0,0)      {Ocioso};
+  \node[bloco, fill=devcolor]   (ouvindo)     at (5,0)      {Ouvindo};
+  \node[bloco, fill=cloudcolor] (pensando)    at (10,0)     {Pensando};
+  \node[bloco, fill=cloudcolor] (confirmando) at (15,0)     {Confirmando};
+  \node[bloco, fill=pccolor]    (falando)     at (5,-3.4)   {Falando};
+  \node[bloco, fill=devcolor]   (executando)  at (15,-3.4)  {Executando};
+  \node[bloco, fill=riskcolor]  (erro)        at (10,-6.8)  {Erro};
+
+  % ---- Caminho principal ----
+  \draw[seta] (ocioso) -- node[above=2pt,font=\scriptsize]{wake / bot\~ao} (ouvindo);
+  \draw[seta] (ouvindo) -- node[above=2pt,font=\scriptsize]{fim da fala} (pensando);
+  \draw[seta] (pensando) -- node[above=2pt,font=\scriptsize]{sens\'ivel} (confirmando);
+  \draw[seta] (confirmando) -- node[right,font=\scriptsize]{confirma} (executando);
+  \draw[seta] (executando) -- node[above=2pt,font=\scriptsize,pos=0.8]{resultado} (falando);
+
+  % ---- Respostas e retornos ----
+  \draw[seta] (pensando) -- node[above,font=\scriptsize,pos=0.55,sloped]{resposta} (falando);
+  \draw[seta] (ouvindo) to[bend left=24] node[below,font=\scriptsize,pos=0.55]{timeout} (ocioso);
+  \draw[seta] (confirmando) to[bend right=30] node[above,font=\scriptsize,pos=0.55]{cancela} (ocioso);
+  \draw[seta] (falando) -- node[below,font=\scriptsize,pos=0.45]{fim do \'audio} (ocioso);
+
+  % ---- Falhas ----
+  \draw[seta] (pensando) -- node[left,font=\scriptsize,pos=0.35]{falha} (erro);
+  \draw[seta] (executando) to[bend right=8] node[below,font=\scriptsize,pos=0.55]{falha} (erro);
+
+  % ---- Saida do erro pela esquerda, sem cruzar os demais estados ----
+  \draw[seta] (erro.south) -- ++(0,-1.0) -- (-1.5,-7.8) --
+      node[left,font=\scriptsize,pos=0.55]{toque / timeout} (-1.5,0) -- (ocioso.west);
+
+\end{tikzpicture}%
+}

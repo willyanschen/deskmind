@@ -1,0 +1,21 @@
+{
+ "id": "wav",
+ "componente": "Waveshare ESP32-S3-LCD-1.28",
+ "parts": {
+  "pcb": "pcb_azul",
+  "usb": "inox_escovado",
+  "lcd_modulo": "preto_fosco",
+  "lcd_vidro": "tela_vidro",
+  "lcd_ativa": "tela_ativa",
+  "lcd_flex": "fita_ambar",
+  "esp32": "epoxi_preto",
+  "flash": "epoxi_preto",
+  "tacteis": "plastico_preto",
+  "tacteis_topo": "inox_escovado",
+  "ci_imu": "epoxi_preto",
+  "mx125": "polimero_branco",
+  "headers": "plastico_preto",
+  "passivos": "ceramica",
+  "marca_c3": "vermelho_mascara"
+ }
+}

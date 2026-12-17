@@ -1,0 +1,40 @@
+% Diagrama de sequ\^encia (TikZ)
+\begin{tikzpicture}[xshift=1.4cm, font=\small]
+
+  % ---- Cabe\c{c}alhos ----
+  \node[bloco, fill=gray!12, minimum width=2.2cm] (u) at (0,0)   {Usu\'ario};
+  \node[bloco, fill=devcolor, minimum width=2.2cm] (d) at (3,0)  {DeskMind};
+  \node[bloco, fill=pccolor, minimum width=2.2cm] (p) at (6,0)   {Ponte (PC)};
+  \node[bloco, fill=cloudcolor, minimum width=2.2cm] (l) at (9,0) {LLM};
+  \node[bloco, fill=gray!12, minimum width=2.2cm] (w) at (12,0)  {Windows};
+
+  % ---- Linhas de vida ----
+  \foreach \x in {0,3,6,9,12} {
+    \draw[dashed, gray] (\x,-0.6) -- (\x,-10.6);
+  }
+
+  % ---- Mensagens ----
+  \draw[seta] (0,-1.4) -- node[above,font=\scriptsize,align=center]
+      {``Ei, [nome], abre o navegador''} (3,-1.4);
+
+  \draw[seta] (3,-2.6) -- node[above,font=\scriptsize,align=center]
+      {\'audio (WebSocket)} (6,-2.6);
+
+  \draw[seta] (6,-3.8) -- node[above,font=\scriptsize,align=center]
+      {texto + ferramentas} (9,-3.8);
+
+  \draw[seta] (9,-5.0) -- node[above,font=\scriptsize,align=center]
+      {JSON: \{abrir\_app: ``navegador''\}} (6,-5.0);
+
+  \draw[seta] (6,-6.2) -- node[above,font=\scriptsize,align=center]
+      {Start-Process (validado)} (12,-6.2);
+
+  \draw[seta] (12,-7.4) -- node[above,font=\scriptsize]{ok} (6,-7.4);
+
+  \draw[seta] (6,-8.6) -- node[above,font=\scriptsize,align=center]
+      {\'audio TTS} (3,-8.6);
+
+  \draw[seta] (3,-9.8) -- node[above,font=\scriptsize,align=center]
+      {voz + express\~ao} (0,-9.8);
+
+\end{tikzpicture}

@@ -1,0 +1,58 @@
+% ============================================================
+\section{Arquitetura do sistema}
+% ============================================================
+
+A arquitetura separa explicitamente o dispositivo f\'isico (cliente leve) do
+c\'erebro que roda no PC. A Figura~\ref{fig:arquitetura} resume os componentes
+e os fluxos principais.
+
+\begin{figure}[htbp]
+  \centering
+  \input{diagramas/arquitetura}
+  \caption{Arquitetura em blocos do DeskMind: dispositivo ESP32, ponte no PC e
+  nuvem opcional.}
+  \label{fig:arquitetura}
+\end{figure}
+
+\paragraph{Decis\~ao-chave.}
+O ESP32 \'e ``burro de prop\'osito''. Ele n\~ao roda LLM. Isso mant\'em custo,
+consumo e complexidade baixos e concentra seguran\c{c}a e poder no PC, onde
+h\'a CPU, disco e o cofre de credenciais do Windows.
+
+\paragraph{Alternativa descartada.}
+Rodar ASR no ESP32-S3. O chip tem 512~KB de SRAM e PSRAM, mas a acur\'acia de
+modelos PT-BR embarcados \'e fraca (ver Se\c{c}\~ao~\ref{sec:audio}). O custo de
+experi\^encia seria ruim.
+
+% ============================================================
+\section{Fluxo de intera\c{c}\~ao e estados}
+% ============================================================
+
+\subsection{M\'aquina de estados do dispositivo}
+
+A Figura~\ref{fig:estados} mostra os estados exibidos na tela e as transi\c{c}\~oes
+disparadas por voz, bot\~ao ou tempo.
+
+\begin{figure}[htbp]
+  \centering
+  \input{diagramas/estados}
+  \caption{M\'aquina de estados do DeskMind.}
+  \label{fig:estados}
+\end{figure}
+
+\subsection{Sequ\^encia de um comando}
+
+A Figura~\ref{fig:sequencia} descreve o caminho completo de um comando simples
+(``abre o navegador''), desde a fala at\'e a execu\c{c}\~ao no Windows.
+
+\begin{figure}[ht]
+  \centering
+  \input{diagramas/sequencia}
+  \caption{Sequ\^encia de um comando: captura, ASR, LLM, valida\c{c}\~ao,
+  execu\c{c}\~ao e resposta falada.}
+  \label{fig:sequencia}
+\end{figure}
+
+\paragraph{Regra de ouro.}
+O LLM \textbf{prop\~oe} uma a\c{c}\~ao estruturada (JSON); a ponte \textbf{valida}
+e s\'o ent\~ao executa. O modelo nunca recebe acesso direto ao \textit{shell}.

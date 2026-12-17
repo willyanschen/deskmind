@@ -1,0 +1,19 @@
+{
+ "id": "spk",
+ "componente": "Soberton SP-1511S-2 v2",
+ "parts": {
+  "frame": "plastico_preto_b3f",
+  "pad": "pad_prata",
+  "membrana": "peek_membrana",
+  "gaxeta": "preto_fosco",
+  "placa": "niquel_ouro",
+  "molas": "mola_prata",
+  "pontas": "ouro"
+ },
+ "bbox": [
+  16.3,
+  11.0,
+  -0.98,
+  2.8
+ ]
+}

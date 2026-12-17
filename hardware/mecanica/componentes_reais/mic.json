@@ -1,0 +1,24 @@
+{
+ "id": "mic",
+ "componente": "ICS-43434 + flex EV_ICS-43434-FX",
+ "parts": {
+  "substrato": "pcb_preto",
+  "tampa": "laminado",
+  "pads": "ouro",
+  "anel": "estanho",
+  "flex_filme": "fita_ambar",
+  "flex_stiffener": "fita_ambar",
+  "flex_tracos": "cobre",
+  "flex_contatos": "ouro"
+ },
+ "chip_bbox": [
+  2.65,
+  3.5,
+  0.98
+ ],
+ "chip_centro": [
+  0.0,
+  0,
+  0.5
+ ]
+}

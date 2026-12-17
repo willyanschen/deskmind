@@ -1,0 +1,11 @@
+{
+ "id": "amp",
+ "componente": "Placa amplificador MAX98357A (projeto v0.6)",
+ "parts": {
+  "pcb": "pcb_preto",
+  "pads": "ouro",
+  "ci": "epoxi_preto",
+  "ci_pinos": "estanho",
+  "passivos": "ceramica"
+ }
+}

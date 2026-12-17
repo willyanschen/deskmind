@@ -1,0 +1,253 @@
+% ============================================================
+\section{Hardware: plataforma e componentes}
+% ============================================================
+
+Esta se\c{c}\~ao escolhe a plataforma e os componentes do prot\'otipo de
+\textbf{bancada}. A compara\c{c}\~ao abaixo parte de duas op\c{c}\~oes prontas; em
+seguida, a BOM e as especifica\c{c}\~oes fecham o que comprar e o que medir antes
+da mec\^anica. O \textbf{produto compacto} tem BOM e dimens\~oes pr\'oprias,
+resumidas ao final desta se\c{c}\~ao e detalhadas na Se\c{c}\~ao~\ref{sec:mobilidade}.
+
+\subsection{Compara\c{c}\~ao de plataformas}
+
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}L L L@{}}
+\toprule
+\textbf{Crit\'erio} & \textbf{ESP32-S3-DevKitC-1} & \textbf{ESP32-S3-BOX-3} \\
+\midrule
+M\'odulo & ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1 \\
+Mem\'oria & flash/PSRAM conforme variante (N16R8 = 16/8~MB) & 16~MB flash + 16~MB PSRAM \\
+Tela & externa & 2,4~pol.\ 320$\times$240 \textit{touch} integrada \\
+\'Audio & externo (mic + amp) & 2 mics + speaker + codecs \\
+Sensores & externos & IMU 6 eixos + AHT30 \\
+Pre\c{c}o aprox. & R\$~55--120 (ML, dez/2026) & \texteuro~86 / R\$~500--560 importado \\
+Veredito & \textbf{Escolhida} (controle e custo) & Alternativa pronta para MVP r\'apido \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\paragraph{Fontes.}
+ESP32-S3-WROOM-1 (\textit{datasheet} v1.8, \conf):
+\url{https://documentation.espressif.com/esp32-s3_wroom-1_wroom-1u_datasheet_en.pdf}
+--- LX7 dual-core 240~MHz, 384~KB ROM, 512~KB SRAM, 16~KB RTC SRAM,
+flash at\'e 16~MB, PSRAM at\'e 16~MB, at\'e 36 GPIO, m\'odulo
+18,0$\times$25,5$\times$3,1~mm, $-40$ a $85$\grauC.
+DevKitC-1 (\conf): \url{https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/}
+--- contorno citado de $\sim$62,74$\times$25,40~mm (validar PDF de dimens\~oes).
+BOX-3 (\conf):
+\url{https://docs.espressif.com/projects/esp-board-manager/en/latest/references/boards/esp32_s3_box_3.html}
+--- gabinete de 61$\times$66$\times$16,6~mm (TME) ou 66$\times$61$\times$17~mm
+(TinyTronics) \secund. Pre\c{c}o DevKitC-1 N16R8 de R\$~66,99:
+\url{https://lista.mercadolivre.com.br/esp32-s3-devkitc-1} \secund.
+
+\subsection{Lista de materiais (BOM) --- cen\'ario de bancada}
+
+{\small
+\begin{longtable}{@{}r P{3.0cm} P{3.8cm} c P{3.4cm} r@{}}
+\toprule
+\textbf{\#} & \textbf{Componente} & \textbf{Modelo} & \textbf{Qtd} & \textbf{Fun\c{c}\~ao} & \textbf{Pre\c{c}o} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Componente} & \textbf{Modelo} & \textbf{Qtd} & \textbf{Fun\c{c}\~ao} & \textbf{Pre\c{c}o} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Placa & ESP32-S3-DevKitC-1 N16R8 & 1 & MCU & R\$~67 \\
+2 & Display & Waveshare 1.69'' IPS 240$\times$280 ST7789V2 & 1 & Rosto/estados & R\$~60--90 \\
+3 & Microfone & INMP441 breakout I2S & 1 & Captura & R\$~28--57 \\
+4 & Amplificador & MAX98357A breakout I2S & 1 & \'Audio & R\$~25--48 \\
+5 & Alto-falante & 8\ohm\ 3~W mini & 1 & Voz & R\$~20--45 \\
+6 & Carregador & TP4056 (com DW01+FS8205) & 1 & Carga LiPo & R\$~5--15 \\
+7 & Bateria & LiPo 603450 3,7~V 1200~mAh & 1 & Energia & R\$~60 \\
+8 & Bot\~oes & t\'actil 6$\times$6~mm & 2 & PTT / mute & R\$~2--5 \\
+9 & Passivos & resistores, capacitores, jumpers & --- & Suporte & R\$~15--30 \\
+10 & Protoboard/PCB & --- & 1 & Montagem & R\$~20--40 \\
+11 & USB-C & cabo/fonte 5~V 2~A & 1 & Alimenta\c{c}\~ao & R\$~15--30 \\
+12 & IMU (opc.) & MPU6050 & 1 & Toque/movimento & R\$~15--25 \\
+13 & RTC (opc.) & DS3231 & 1 & Hora offline & R\$~15--25 \\
+14 & microSD (opc.) & m\'odulo + cart\~ao & 1 & Logs/\'audio & R\$~25--45 \\
+\end{longtable}
+}
+
+\noindent
+\textbf{Total recomendado:} aproximadamente R\$~430--620 em componentes, sem frete
+e sem opcionais, coerente com a faixa R\$~600--900 j\'a montado \estim.
+
+\noindent\textbf{Nota:} esta BOM \'e a da \textbf{bancada}. O produto compacto usa
+placa Waveshare ESP32-S3-LCD-1.28 \cite{waveshare128} (MCU, tela GC9A01 1,28'' e
+carregador ETA6096; D1, D2 e D4), LiPo 603040 e
+puck \O~60$\times$22~mm. As decis\~oes e os gates est\~ao em
+\texttt{hardware/DECISOES.md}; as cotas, em \texttt{DIMENSOES.md}, na pasta
+\texttt{mecanica}.
+
+O conector USB-C de carga pode ser o da pr\'opria DevKitC-1 ou um conector
+f\^emea de painel (R\$~5--15), conforme a mec\^anica. A base de encaixe fica para
+fase futura (Se\c{c}\~ao~\ref{sec:mobilidade}).
+
+\subsection{Imagens dos componentes}
+
+\begin{figure}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.5}
+  \setlength{\tabcolsep}{5.5pt}
+  \begin{tabular}{cccc}
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/devkitc1.png} &
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/display.jpg} &
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/inmp441.jpg} &
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/max98357a.jpg} \\
+    \scriptsize ESP32-S3 DevKitC-1 & \scriptsize Display 1.69'' ST7789 &
+    \scriptsize Mic I2S INMP441 & \scriptsize Amp MAX98357A \\[0.7em]
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/tp4056.jpg} &
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/bateria.jpg} &
+    \includegraphics[height=2.7cm,keepaspectratio]{imagens/speaker.jpg} &
+    \\
+    \scriptsize Carregador TP4056 & \scriptsize Bateria LiPo 1200~mAh &
+    \scriptsize Alto-falante 8\ohm & \\
+  \end{tabular}
+  \caption{Componentes do prot\'otipo. Imagens ilustrativas de Espressif,
+  Waveshare, Adafruit, ePartners e Rytronics; alguns modelos podem diferir do
+  item exato da BOM.}
+  \label{fig:componentes}
+\end{figure}
+
+\subsection{Especifica\c{c}\~oes relevantes dos componentes}
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Display Waveshare 1.69''} --- ST7789V2, IPS 240$\times$280,
+        3,3/5~V, SPI de 4 fios, \'area ativa 27,972$\times$32,634~mm,
+        m\'odulo 31,5$\times$39,0~mm, cantos 4-R5, 8 pinos, \textit{backlight}
+        m\'ax.\ 90~mA, CAD/STEP dispon\'ivel \conf.
+        \url{https://www.waveshare.com/wiki/1.69inch_LCD_Module}
+  \item \textbf{INMP441} --- TDK, 4,72$\times$3,76$\times$1~mm, I2S de 24 bits,
+        SNR 61~dBA, $-26$~dBFS, 60~Hz--15~kHz, 1,4~mA; o pino SD pede
+        \textit{pull-down} de 100~k\ohm\ \conf.
+        \url{https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf}
+  \item \textbf{MAX98357A} --- ADI, I2S/PCM classe D, 2,5--5,5~V, 3,2~W em
+        4\ohm\ a 5~V, $\sim$2,4~mA quiescente, pico de at\'e $\sim$650~mA
+        \conf. (Rev.~16, 2/26).
+        \url{https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf}
+  \item \textbf{TP4056} --- carregador linear Li-ion, entrada 4--6,5~V,
+        flutua\c{c}\~ao 4,2~V$\pm$1\,\%, at\'e 1~A (RPROG = 1~k\ohm),
+        \textit{trickle} 2,9~V, t\'ermino C/10, \textit{standby} 40~$\mu$A
+        \conf. M\'odulos comuns trazem DW01+FS8205 (prote\c{c}\~ao) ---
+        confirmar no m\'odulo.
+        \url{https://datasheet.lcsc.com/datasheet/pdf/8dab8c6c0b394b645fc6ee886a44f3c7.pdf?productCode=C21713961}
+  \item \textbf{Bateria 603450} --- 3,7~V 1200~mAh, 6$\times$34$\times$50~mm,
+        R\$~59,98 \secund. A diagonal da face \'e 60,5~mm e \textbf{n\~ao cabe}
+        no puck de \O~60~mm (interno $\sim$56~mm); fica s\'o na bancada, fora do
+        gabinete. No produto, usar a \textbf{603040} (6$\times$30$\times$40~mm,
+        $\sim$800~mAh).
+        \url{https://www.mercadolivre.com.br/603450-37v-com-3-fios-1200mah-6mm-x-34mm-x-50mm/up/MLBU599331938}
+  \item \textbf{Alto-falante 8\ohm\ 3~W} --- faixa R\$~20--45; modelo de 2~W e
+        36~mm por R\$~13,60 em loja nacional; kit 3070 por R\$~90--125
+        \secund.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Alternativas de componentes e crit\'erios de escolha}
+% ------------------------------------------------------------
+
+A BOM acima \'e uma escolha entre v\'arias poss\'iveis. Esta se\c{c}\~ao lista
+alternativas comuns e o que muda ao trocar, para decidir por crit\'erio e n\~ao
+s\'o por pre\c{c}o.
+
+{\small
+\begin{longtable}{@{}P{2.3cm} P{3.3cm} P{4.5cm} P{4.2cm}@{}}
+\toprule
+\textbf{Pe\c{c}a} & \textbf{Escolha do prot\'otipo} & \textbf{Alternativas} & \textbf{Diferen\c{c}a / quando trocar} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Pe\c{c}a} & \textbf{Escolha do prot\'otipo} & \textbf{Alternativas} & \textbf{Diferen\c{c}a / quando trocar} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Placa / MCU & ESP32-S3-DevKitC-1 N16R8 & Waveshare ESP32-S3-LCD-1.28 (escolhida para o produto: MCU, tela redonda e carregador integrados; D2); XIAO ESP32S3 (menor, menos GPIO, carga LiPo integrada, antena FPC externa; descartada); DevKitM-1 (m\'odulo menor, menos pinos); clones (pre\c{c}o menor, qualidade vari\'avel) & DevKitC-1 d\'a mais GPIO e depura\c{c}\~ao; XIAO reduz o tamanho e obriga a refazer a pinagem. \\
+Tela & Waveshare 1.69'' IPS ST7789V2 240$\times$280 & GC9A01 1.28'' redonda 240$\times$240; ST7735 1.8'' 128$\times$160; SSD1306 0.96'' mono & A redonda combina com ``rosto'' e ocupa menos; a ST7735 \'e mais barata e tem menos resolu\c{c}\~ao; a OLED mono gasta menos e perde cor. \\
+Microfone & INMP441 I2S & ICS-43434 I2S (menor; disponibilidade \pend); MAX9814 anal\'ogico com AGC (precisa ADC); microfone PDM & I2S entrega \'audio digital sem ADC; o anal\'ogico simplifica a compra e piora o ru\'ido; PDM exige perif\'erico PDM. \\
+Amplificador & MAX98357A I2S classe D & PCM5102A (DAC) + PAM8403 (amp); PAM8302 anal\'ogico & O MAX98357A integra DAC e amp numa placa; as op\c{c}\~oes anal\'ogicas somam pe\c{c}as e ru\'ido, mas aceitam outro alto-falante. \\
+Alto-falante & 8\ohm\ 3~W & 4\ohm\ 3~W (mais volume, mais corrente); 8\ohm\ 2~W (menos volume) & Com 5~V, 4\ohm\ toca mais alto e puxa mais pico; 8\ohm\ \'e o equil\'ibrio para bateria. \\
+Carregador & TP4056 (com DW01+FS8205) & BQ24074 (\textit{power-path}); IP5306 (\textit{power bank} com \textit{boost} 5~V); MCP73831 & O TP4056 \'e barato e n\~ao permite usar com seguran\c{c}a enquanto carrega; o BQ24074 resolve isso e custa mais; o IP5306 adiciona 5~V e consumo pr\'oprio. \\
+Bateria & LiPo 603450 3,7~V 1200~mAh (bancada) & 603040 ($\sim$800~mAh, produto); 18650 (2.000--3.500~mAh, com suporte); LiPo 103450 ($\sim$2.000~mAh); LiFePO$_4$ & A 603450 n\~ao cabe no puck de \O~60~mm (diagonal 60,5~mm); a 603040 cabe e entrega 2,5--4~h; a 18650 dobra a autonomia e pesa mais; a 103450 tem a mesma diagonal de 60,5~mm e exige puck de 67--68~mm. \\
+Carga / base & USB-C f\^emea no corpo + cabo & Base com USB-C macho; base com \textit{pogo pins}; indu\c{c}\~ao (Qi) & Cabo \'e simples e barato; a base melhora a rotina e exige contato/alinhamento; Qi elimina contatos e adiciona bobina, calor e custo. \\
+\end{longtable}
+}
+
+\paragraph{Fontes das alternativas.}
+As fichas t\'ecnicas usadas nesta an\'alise est\~ao no acervo
+\texttt{hardware/datasheets/}: XIAO ESP32S3 \cite{xiao}, GC9A01
+\cite{gc9a01}, ICS-43434 \cite{ics43434}, BQ24074 \cite{bq24074} e
+NCR18650B \cite{ncr18650b}. A 603450 n\~ao tem ficha p\'ublica; a
+limita\c{c}\~ao est\'a registrada no \'indice do acervo.
+
+\paragraph{Como decidir.}
+Priorize, nesta ordem: (1) o que d\'a para comprar e repor no Brasil;
+(2) facilidade de solda e depura\c{c}\~ao; (3) consumo e autonomia; (4) tamanho
+para o gabinete; (5) custo; (6) qualidade de \'audio. Uma pe\c{c}a mais barata que
+exige refazer a pinagem ou o gabinete sai cara no fim.
+
+\paragraph{Recomenda\c{c}\~ao.}
+Manter a DevKitC-1 e os breakouts enquanto o prot\'otipo estiver em bancada:
+mais pinos, mais exemplos e troca f\'acil. S\'o migrar para a variante compacta
+(Waveshare ESP32-S3-LCD-1.28 + ICS-43434 + 603040) depois que o firmware estabilizar e o
+gabinete estiver definido. Na bancada, a carga fica no TP4056; no produto, usar
+o carregador ETA6096 da placa Waveshare (D4), cuja corrente padr\~ao de 1~A
+precisa ser reduzida para a 603040. O BQ24074
+com \textit{boost} 5~V fica como alternativa arquivada para recarga r\'apida. A
+base passiva entra depois. Se ``usar carregando'' virar requisito na bancada,
+trocar o TP4056 por um carregador com \textit{power-path} (BQ24074).
+
+% ============================================================
+\section{Pinagem e conex\~oes (proposta)}
+% ============================================================
+
+\begin{quote}
+\small
+Mapa \textbf{proposto} para a DevKitC-1. Validar contra o esquema oficial antes
+de soldar. Evitar pinos de \textit{strapping} (GPIO0, 3, 45, 46) e os usados
+pelo flash/PSRAM.
+\end{quote}
+
+{\small
+\begin{longtable}{@{}P{3.1cm} P{3.4cm} P{2.4cm} P{5.0cm}@{}}
+\toprule
+\textbf{Fun\c{c}\~ao} & \textbf{Perif\'erico} & \textbf{Pino ESP32-S3} & \textbf{Notas} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Fun\c{c}\~ao} & \textbf{Perif\'erico} & \textbf{Pino ESP32-S3} & \textbf{Notas} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+I2S mic BCLK & INMP441 SCK & GPIO4 & --- \\
+I2S mic WS & INMP441 WS & GPIO5 & --- \\
+I2S mic SD & INMP441 SD & GPIO6 & \textit{pull-down} 100~k\ohm \\
+Mic L/R & INMP441 L/R & GND & canal esquerdo \\
+I2S amp BCLK & MAX98357A BCLK & GPIO15 & --- \\
+I2S amp LRCLK & MAX98357A LRCLK & GPIO16 & --- \\
+I2S amp DIN & MAX98357A DIN & GPIO17 & --- \\
+Amp SD\_MODE & MAX98357A SD & 3V3 & habilitado \\
+Display SCK & ST7789 SCL & GPIO12 & SPI \\
+Display MOSI & ST7789 SDA & GPIO11 & SPI \\
+Display CS & ST7789 CS & GPIO10 & --- \\
+Display DC & ST7789 DC & GPIO9 & --- \\
+Display RST & ST7789 RES & GPIO14 & --- \\
+Display BL & ST7789 BLK & GPIO13 & PWM de brilho \\
+Bot\~ao PTT & --- & GPIO1 & \textit{pull-up} interno \\
+Bot\~ao Mute & --- & GPIO2 & \textit{pull-up} interno \\
+Bateria (ADC) & divisor & GPIO7 & ADC1, calibrar \\
+Alimenta\c{c}\~ao & 5~V / GND & VBUS/GND & comum a todos \\
+\end{longtable}
+}
+
+\paragraph{Alertas.}
+O MAX98357A pode puxar picos de centenas de mA; usar capacitor de
+desacoplamento junto ao VDD e trilha curta. O TP4056 carrega a bateria; a carga
+do sistema deve sair da bateria (com prote\c{c}\~ao), n\~ao direto do TP4056 em
+paralelo sem cuidado. Se usar o BOX-3 em vez da DevKitC-1, a pinagem \'e a do
+conector PCIe/BREAD (16 GPIOs expostos) --- muda tudo; refazer o mapa.

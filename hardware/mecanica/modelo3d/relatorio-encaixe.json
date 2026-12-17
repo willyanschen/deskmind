@@ -1,0 +1,75 @@
+{
+ "T": 7.5,
+ "anel": 0.0,
+ "H": 22.0,
+ "Hin": 19.0,
+ "z": {
+  "amp": [
+   2.0,
+   5.0
+  ],
+  "bateria": [
+   5.5,
+   12.0
+  ],
+  "placa": [
+   12.5,
+   20.0
+  ]
+ },
+ "folga_frente": 0.5,
+ "aprovado_blockout": true,
+ "folgas_menores_que_1mm": [],
+ "itens": [
+  {
+   "item": "folga à parede: Placa_Waveshare_Ø36,5",
+   "valor": 9.75,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Tela_GC9A01_Ø32,4",
+   "valor": 11.8,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Placa_USB-C",
+   "valor": 5.81,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Bateria_603040",
+   "valor": 1.05,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Amp_MAX98357A",
+   "valor": 14.84,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Speaker_SP-1511S-2",
+   "valor": 1.73,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Botao_PTT_B3F",
+   "valor": 1.18,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Botao_Mute_B3F",
+   "valor": 1.18,
+   "ok": true
+  },
+  {
+   "item": "folga à parede: Mic_flex_ICS-43434",
+   "valor": 1.17,
+   "ok": true
+  },
+  {
+   "item": "folga tela→face frontal interna (T=7.5, anel=0.0)",
+   "valor": 0.5,
+   "ok": true
+  }
+ ]
+}

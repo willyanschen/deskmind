@@ -1,0 +1,35 @@
+{
+ "theta": 67.5,
+ "a": 20.0,
+ "b_aberto": 35.0,
+ "L": 34.466,
+ "b_fechado": 54.466,
+ "fenda": [
+  35.0,
+  54.5
+ ],
+ "poses": {
+  "aberto": {
+   "dist_pivo_pe": 34.466,
+   "erro_comprimento": 0.0,
+   "vol_interseccao_puck_base": 0.0,
+   "z_topo": 71.85,
+   "z_min": 8.0,
+   "y_max": 22.96,
+   "pe_y": 35.0,
+   "pe_na_fenda": true
+  },
+  "fechado": {
+   "dist_pivo_pe": 34.466,
+   "erro_comprimento": 0.0,
+   "vol_interseccao_puck_base": 0.0,
+   "z_topo": 30.0,
+   "z_min": 8.0,
+   "y_max": 60.0,
+   "pe_y": 54.47,
+   "pe_na_fenda": true
+  }
+ },
+ "pilha_fechada": 30.0,
+ "aprovado": true
+}

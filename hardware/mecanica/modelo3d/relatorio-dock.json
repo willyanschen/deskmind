@@ -1,0 +1,68 @@
+{
+ "T": 7.5,
+ "A": 0.0,
+ "theta": 67.5,
+ "a": 20.0,
+ "b_aberto": 35.0,
+ "L_escora": 31.91,
+ "pe_fechado_y": 51.91,
+ "canal": [
+  15.0,
+  57.0
+ ],
+ "eixo_z": 11.6,
+ "H_puck": 22.0,
+ "poses": {
+  "aberto": {
+   "casca x base": 0.0,
+   "escora x base": 0.0,
+   "casca x pinos": 0.0,
+   "escora x pino_escora_ok(furo)": 0.0,
+   "escora x casca": 0.0,
+   "z_topo": 74.07,
+   "y_max": 26.29,
+   "pe_dentro_do_canal": true,
+   "ok": true
+  },
+  "fechado": {
+   "casca x base": 0.0,
+   "escora x base": 0.0,
+   "casca x pinos": 0.0,
+   "escora x pino_escora_ok(furo)": 0.0,
+   "escora x casca": 0.0,
+   "z_topo": 30.0,
+   "y_max": 60.0,
+   "pe_dentro_do_canal": true,
+   "ok": true
+  }
+ },
+ "ok": true,
+ "impressao": {
+  "dock_base": {
+   "x": 65.0,
+   "y": 68.0,
+   "z": 14.6,
+   "volume_cm3": 31.68
+  },
+  "dock_escora": {
+   "x": 10.0,
+   "y": 35.91,
+   "z": 4.0,
+   "volume_cm3": 1.28
+  }
+ },
+ "impressao_puck": {
+  "puck_corpo": {
+   "x": 60.01,
+   "y": 63.61,
+   "z": 22.01,
+   "volume_cm3": 11.33
+  },
+  "puck_tampa": {
+   "x": 59.47,
+   "y": 60.0,
+   "z": 7.8,
+   "volume_cm3": 4.29
+  }
+ }
+}
