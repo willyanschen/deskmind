@@ -21,6 +21,7 @@ ASR, LLM, validação e execução. Uso pessoal e aprendizagem, sem fins comerci
 
 | Nota | Conteúdo |
 |---|---|
+| [[06 - Handoff para o próximo chat]] | **Para retomar sem memória:** decisões, pendências, regras e como trabalhar neste PC |
 | [[05 - Mapa do Projeto e Estado Atual]] | **Comece aqui:** estado atual, mapa vigente × legado e pendências |
 | [[01 - Handoff 3D e Baterias]] | Contexto técnico, baterias, modelo 3D, compatibilidade e próximos passos |
 | [[04 - Registro de Alterações]] | Histórico obrigatório de mudanças de OpenCode, Claude e Codex |

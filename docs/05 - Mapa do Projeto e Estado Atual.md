@@ -124,7 +124,7 @@ antiga (por média) ficam em `sprites_ref4/orig_media/` (o `maos2.py` os usa den
 
 1. Leia `AGENTS.md` e os últimos itens de `docs/04 - Registro de Alterações.md`.
 2. Confira se o vendedor respondeu a mensagem da bateria (§3); registre as medidas em `DIMENSOES.md` antes de mexer no CAD.
-3. Simulador: `cargo build --release` em `src/simulador` (Windows: Visual Studio Build Tools; rodar pelo `vcvars64`).
+3. Scripts de build em `src/ferramentas/` (`compilar-simulador.cmd`, `compilar-firmware.cmd`). Simulador: `cargo build --release` em `src/simulador` (Windows: Visual Studio Build Tools; rodar pelo `vcvars64`).
    Modos sem janela: `--folha`, `--anim`, `--trans`, `--skills`.
 4. Firmware: `cargo build --release` em `src/firmware` com o toolchain `esp` (`espup`) e o GCC Xtensa no PATH.
 5. Regras: não inventar medida, preço ou fonte; JPEG não é escala; Git criado em 16/12 (push só com pedido do usuário; datasheets de terceiros estão no repositório: prefira repositório privado); registrar toda sessão.

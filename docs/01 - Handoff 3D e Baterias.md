@@ -60,8 +60,8 @@ execução. Uso pessoal e aprendizagem, sem fins comerciais.
 
 - Douglas Milani
 - Iago Felix
-- Nickolas Rodolphi (colaborador)
-- Thiago Andrade (colaborador)
+- Nickolas Rodolphi
+- Thiago Andrade
 - Willyans Chen
 
 **Artefatos no workspace:**

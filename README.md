@@ -20,8 +20,8 @@ Projeto de **aprendizagem e uso pessoal**, sem fins comerciais.
 
 - Douglas Milani
 - Iago Felix
-- Nickolas Rodolphi (colaborador)
-- Thiago Andrade (colaborador)
+- Nickolas Rodolphi
+- Thiago Andrade
 - Willyans Chen
 
 ## Estrutura do repositório

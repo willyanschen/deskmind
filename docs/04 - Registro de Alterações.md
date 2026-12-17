@@ -368,6 +368,15 @@ git diff --stat
 ### 2026-12-16 — Claude Code — repositório Git criado (local) para subir o estado atual
 - A pedido do usuário ("suba pro meu git o estado atual"). Antes não havia Git; `git init -b main` criado por pedido explícito. `.gitignore` ampliado (`target/`, `target_vis/`, `*.blend1`, `*.bak`, logs de build). Verificado: nenhum arquivo > 100 MB (maior: 38 MB, o `.blend` da T6.7), nenhum segredo encontrado por busca de padrões, ~815 arquivos. Observação: PDFs de datasheets de terceiros estão no repositório (preferir privado). `CLAUDE.md` e `docs/05` corrigidos (diziam "sem Git"). **Push NÃO feito**: falta a URL do repositório remoto vazio (o `gh` não está instalado e não tenho acesso ao Chrome).
 
+### 2026-12-16 — Claude Code — gh instalado e estado enviado ao GitHub
+- A pedido do usuário. Instalado o GitHub CLI 2.106.1 (`winget`, instalador com hash verificado); o usuário fez o login (`gh auth login --web`, escopos `repo`, `read:org`, `gist`). Criado o repositório **privado** `willyanschen/deskmind` e enviado o commit `4e245ed` (branch `main`, `origin` configurado). A sessão não enxerga o `gh` no PATH: usar `C:\Program Files\GitHub CLI\gh.exe`. Este registro foi escrito depois do push e **ainda não está commitado**.
+
+### 2026-12-16 — Claude Code — equipe sem rótulo de colaborador
+- A pedido do usuário ("todo mundo é igual no grupo"). Removido o "(colaborador)" de Nickolas Rodolphi e Thiago Andrade em `README.md` e `docs/01 - Handoff 3D e Baterias.md`. Nenhuma outra ocorrência no LaTeX nem nas notas. Não commitado nem enviado ao GitHub.
+
+### 2026-12-16 — Claude Code — nota de handoff no cofre e scripts de build no projeto
+- A pedido do usuário ("coloque tudo em obsidian pro próximo chat entender e suba pro git"). Criada `docs/06 - Handoff para o próximo chat.md` (decisões, pendências, regras, como trabalhar neste PC, o que não foi feito) e ligada em `docs/00`, `docs/05`, `AGENTS.md` e `CLAUDE.md`. Os scripts de build, que só existiam na pasta temporária da sessão, foram guardados em `src/ferramentas/` (`compilar-simulador.cmd`, `compilar-firmware.cmd`, com caminhos relativos; **não testados depois da cópia**). O rótulo "colaborador" já tinha sido removido (README e `docs/01`). Commit e push ao GitHub feitos em seguida.
+
 - **Mensagem enviada pelo usuário** ao fornecedor (espessura da placa, R3, pino 1 do P1); aguardando resposta.
 - **Pendências:** teste de RF (usuário); espessura real da tela; cinemática do dock.
 

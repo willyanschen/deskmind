@@ -21,7 +21,8 @@ executa shell livre.
 ## 2. Leia primeiro
 
 1. `docs/00 - Início.md` — índice do cofre Obsidian.
-2. `docs/05 - Mapa do Projeto e Estado Atual.md` — estado, vigente × legado, pendências.
+2. `docs/06 - Handoff para o próximo chat.md` — decisões, pendências, regras e como trabalhar neste PC.
+   `docs/05 - Mapa do Projeto e Estado Atual.md` — estado, vigente × legado, pendências.
    `docs/04 - Registro de Alterações.md` — histórico obrigatório de mudanças.
 3. `docs/01 - Handoff 3D e Baterias.md` — contexto técnico, baterias, modelo 3D,
    compatibilidade e próximos passos.

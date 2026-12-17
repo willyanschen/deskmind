@@ -5,7 +5,7 @@
 ## Claude Code
 
 - Inicie na raiz do projeto: `C:\Users\supor\Documents\Projetos\ESP32 DeskMind`.
-- Leia primeiro `docs/05 - Mapa do Projeto e Estado Atual.md`, `docs/00 - Início.md`, `docs/04 - Registro de Alterações.md`,
+- Leia primeiro `docs/06 - Handoff para o próximo chat.md`, `docs/05 - Mapa do Projeto e Estado Atual.md`, `docs/00 - Início.md`, `docs/04 - Registro de Alterações.md`,
   `docs/01 - Handoff 3D e Baterias.md` e `docs/03 - Auditoria e Skills.md`.
 - As Skills compartilhadas ficam em `.claude/skills/` e são reconhecidas por
   OpenCode e Claude Code. Use `/skills` para conferir o que foi carregado.
